@@ -1,0 +1,55 @@
+- Summary statistics MatrixTable: gs://ukb-diverse-pops/combined_results/results_full.mt (16.08 T)
+- Meta-analysis MatrixTable: gs://ukb-diverse-pops/combined_results/meta_analysis.mt (20.2 T)
+
+The basic summary statistics have the following schema:
+
+```
+----------------------------------------
+Column fields:
+    'pheno': str
+    'coding': str
+    'trait_type': str
+    'pheno_data': array<struct {
+        'n_cases': int32
+        'n_controls': int32
+        'n_cases_both_sexes': int64
+        'n_cases_females': int64
+        'n_cases_males': int64
+        'data_type': str
+        'meaning': str
+        'path': str
+        'saige_heritability': float64
+        'pop': str
+    }>
+----------------------------------------
+Row fields:
+    'locus': locus<grch37>
+    'alleles': array<str>
+    'gene': str
+    'annotation': str
+----------------------------------------
+Entry fields:
+    'summary_stats': array<struct {
+        'AC_Allele2': float64
+        'AF_Allele2': float64
+        'imputationInfo': float64
+        'N': int32
+        'BETA': float64
+        'SE': float64
+        'Tstat': float64
+        '`p.value.NA`': float64
+        '`AF.Cases`': float64
+        '`AF.Controls`': float64
+        'Pvalue': float64
+    }>
+----------------------------------------
+Column key: ['pheno', 'coding', 'trait_type']
+Row key: [['locus', 'alleles']]
+----------------------------------------
+```
+
+Note that not every population was run for every variant or phenotype, so missing data is represented in different ways.
+
+We also provide the following derived datasets for convenience:
+
+- Lambda GC per phenotype Table: gs://ukb-diverse-pops/combined_results/all_lambdas.ht (1.5 M)
