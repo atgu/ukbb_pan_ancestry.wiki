@@ -62,6 +62,7 @@ Row key: [['locus', 'alleles']]
 
 The rows are indexed by locus and alleles, while the columns are indexed by phenotype (using a composite key of phenotype, coding, and trait type). The column fields are packed in the `pheno_data` array which has one element per population that was run. Trait types have one of the following values:
 ```
+phenotype_ht = mt.cols()
 phenotype_ht.aggregate(hl.agg.counter(phenotype_ht.trait_type))
 # {'biomarkers': 30,
 #  'categorical': 3692,
@@ -155,7 +156,7 @@ phenotype_ht.show(truncate=50, width=95)
 showing top 10 rows
 ```
 
-Note that not every population was run for every variant or phenotype, so missing data is represented in different ways.
+Note that not every population was run for every variant or phenotype, so missing data is represented in different ways. Before the `explode_cols` step, the arrays may be different lengths across phenotypes. After exploding the columns, each phenotype will have a different number of columns associated with it. For variant missingness (e.g. a monomorphic variant in one population), the values themselves will be missing.
 
 We also provide the following derived datasets for convenience:
 
