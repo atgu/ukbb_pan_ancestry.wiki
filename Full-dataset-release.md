@@ -60,24 +60,34 @@ Row key: [['locus', 'alleles']]
 ----------------------------------------
 ```
 
-The rows are indexed by locus and alleles, while the columns are indexed by phenotype (using a composite key of phenotype, coding, and trait type). The column fields are packed in the `pheno_data` array which has one element per population that was run.
+The rows are indexed by locus and alleles, while the columns are indexed by phenotype (using a composite key of phenotype, coding, and trait type). The column fields are packed in the `pheno_data` array which has one element per population that was run. Trait types have one of the following values:
+```
+phenotype_ht.aggregate(hl.agg.counter(phenotype_ht.trait_type))
+# {'biomarkers': 30,
+#  'categorical': 3692,
+#  'continuous': 827,
+#  'icd_all': 934,
+#  'phecode': 1328,
+#  'prescriptions': 402}
+```
 
+The entry fields house the summary statistics themselves, and are packed in a similar fashion as the phenotype data (as an array of structs, corresponding to one per population, in the same order as `pheno_data`).
+
+Perhaps a more natural way to analyze the data is to split up the column data into one column per phenotype-population pair. To do so, run:
 ```
-phenotype_ht = mt.cols()
-phenotype_ht.show(2, truncate=50, width=100)
-+---------+--------------+------------+----------------------------------------------------+
-| pheno   | coding       | trait_type | pheno_data                                         |
-+---------+--------------+------------+----------------------------------------------------+
-| str     | str          | str        | array<struct{n_cases: int32, n_controls: int32,... |
-+---------+--------------+------------+----------------------------------------------------+
-| "008"   | "both_sexes" | "phecode"  | [(215,6421,15029,7787,6059,"phecode","Intestina... |
-| "008.5" | "both_sexes" | "phecode"  | [(89,6421,3887,1905,1645,"phecode","Bacterial e... |
-+---------+--------------+------------+----------------------------------------------------+
+mt = mt.annotate_cols(pheno_data=hl.zip_with_index(mt.pheno_data)).explode_cols('pheno_data')
+mt = mt.annotate_cols(pop_index=mt.pheno_data[0], pheno_data=mt.pheno_data[1])
+mt = mt.annotate_entries(summary_stats=mt.summary_stats[mt.pop_index])
+# you can return to the original form by running: 
+# mt = mt.collect_cols_by_key()
 ```
+
+Now the phenotype data is a bit more visible:
 
 You can explore the population-level data in more detail using:
 ```
-phenotype_ht.explode('pheno_data').show(truncate=50, width=95)
+phenotype_ht = mt.cols()
+phenotype_ht.show(truncate=50, width=95)
 +----------+--------------+------------+--------------------+-----------------------+
 | pheno    | coding       | trait_type | pheno_data.n_cases | pheno_data.n_controls |
 +----------+--------------+------------+--------------------+-----------------------+
@@ -143,28 +153,6 @@ phenotype_ht.explode('pheno_data').show(truncate=50, width=95)
 |                      4.60e-02 | "EUR"          |
 +-------------------------------+----------------+
 showing top 10 rows
-
-```
-Trait types have one of the following values:
-```
-phenotype_ht.aggregate(hl.agg.counter(phenotype_ht.trait_type))
-# {'biomarkers': 30,
-#  'categorical': 3692,
-#  'continuous': 827,
-#  'icd_all': 934,
-#  'phecode': 1328,
-#  'prescriptions': 402}
-```
-
-The entry fields house the summary statistics themselves, and are packed in a similar fashion as the phenotype data (as an array of structs, corresponding to one per population, in the same order as `pheno_data`).
-
-Perhaps a more natural way to analyze the data is to split up the column data into one column per phenotype-population pair. To do so, run:
-```
-mt = mt.annotate_cols(pheno_data=hl.zip_with_index(mt.pheno_data)).explode_cols('pheno_data')
-mt = mt.annotate_cols(pop_index=mt.pheno_data[0], pheno_data=mt.pheno_data[1])
-mt = mt.annotate_entries(summary_stats=mt.summary_stats[mt.pop_index])
-# you can return to the original form by running: 
-# mt = mt.collect_cols_by_key()
 ```
 
 Note that not every population was run for every variant or phenotype, so missing data is represented in different ways.
