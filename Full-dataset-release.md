@@ -63,7 +63,14 @@ Row key: [['locus', 'alleles']]
 The rows are indexed by locus and alleles, while the columns are indexed by phenotype (using a composite key of phenotype, coding, and trait type). Trait types have one of the following values:
 
 ```
-TODO: agg
+phenotype_ht = mt.cols()
+phenotype_ht.aggregate(hl.agg.counter(phenotype_ht.trait_type))
+# {'biomarkers': 30,
+#  'categorical': 3692,
+#  'continuous': 827,
+#  'icd_all': 934,
+#  'phecode': 1328,
+#  'prescriptions': 402}
 ```
 
 Note that not every population was run for every variant or phenotype, so missing data is represented in different ways.
