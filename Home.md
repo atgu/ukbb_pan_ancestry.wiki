@@ -10,7 +10,7 @@ TODO: describe file format when ready
 
 #### Full MatrixTable
 
-For those interested in analyzing the full dataset (all phenotypes, all populations), the summary statistics are available in Hail formats: see further description here.
+For those interested in analyzing the full dataset (all phenotypes, all populations), the summary statistics are available in Hail formats: see further description [here](https://github.com/atgu/ukbb_pan_ancestry/wiki/Full-dataset-release).
 
 ### Approach
 
