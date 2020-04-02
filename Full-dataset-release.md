@@ -74,7 +74,7 @@ phenotype_ht.aggregate(hl.agg.counter(phenotype_ht.trait_type))
 
 The entry fields house the summary statistics themselves, and are packed in a similar fashion as the phenotype data (as an array of structs, corresponding to one per population, in the same order as `pheno_data`).
 
-Perhaps a more natural way to analyze the data is to split up the column data into one column per phenotype-population pair. To do so, run:
+If your analysis does not immediately depend on simultaneously analyzing multiple populations, perhaps a more natural way to analyze the data is to split up the column data into one column per phenotype-population pair. To do so, run:
 ```
 mt = mt.annotate_cols(pheno_data=hl.zip_with_index(mt.pheno_data)).explode_cols('pheno_data')
 mt = mt.annotate_cols(pop_index=mt.pheno_data[0], pheno_data=mt.pheno_data[1])
@@ -157,6 +157,59 @@ showing top 10 rows
 ```
 
 Note that not every population was run for every variant or phenotype, so missing data is represented in different ways. Before the `explode_cols` step, the arrays may be different lengths across phenotypes. After exploding the columns, each phenotype will have a different number of columns associated with it. For variant missingness (e.g. a monomorphic variant in one population), the values themselves will be missing.
+
+Now, the schema should look like:
+```
+----------------------------------------
+Column fields:
+    'pheno': str
+    'coding': str
+    'trait_type': str
+    'pheno_data': struct {
+        n_cases: int32, 
+        n_controls: int32, 
+        n_cases_both_sexes: int64, 
+        n_cases_females: int64, 
+        n_cases_males: int64, 
+        data_type: str, 
+        meaning: str, 
+        path: str, 
+        saige_heritability: float64, 
+        pop: str
+    }
+    'pop_index': int32
+----------------------------------------
+Row fields:
+    'locus': locus<GRCh37>
+    'alleles': array<str>
+    'gene': str
+    'annotation': str
+----------------------------------------
+Entry fields:
+    'summary_stats': struct {
+        AC_Allele2: float64, 
+        AF_Allele2: float64, 
+        imputationInfo: float64, 
+        N: int32, 
+        BETA: float64, 
+        SE: float64, 
+        Tstat: float64, 
+        `p.value.NA`: float64, 
+        `AF.Cases`: float64, 
+        `AF.Controls`: float64, 
+        Pvalue: float64
+    }
+----------------------------------------
+Column key: ['pheno', 'coding', 'trait_type']
+Row key: ['locus', 'alleles']
+----------------------------------------
+```
+Now, the can be filtered and annotated as a more standard Hail MatrixTable:
+```
+mt = mt.annotate_cols(lambda_gc=hl.methods.statgen._lambda_gc_agg(mt.Pvalue),
+                      n_vars=hl.agg.count_where(hl.is_defined(mt.Pvalue)))
+mt = mt.filter_cols((mt.trait_type == 'phecode') & (mt.lambda_gc > 0.9) & (mt.lambda_gc < 1.1))
+```
 
 We also provide the following derived datasets for convenience:
 
