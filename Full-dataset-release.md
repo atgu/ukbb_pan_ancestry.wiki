@@ -1,7 +1,7 @@
 The results of this analysis are released in two main formats:
 
-- Summary statistics MatrixTable: gs://ukb-diverse-pops/combined_results/results_full.mt (16.08 T)
-- Meta-analysis MatrixTable: gs://ukb-diverse-pops/combined_results/meta_analysis.mt (20.2 T)
+- Summary statistics MatrixTable: `gs://ukb-diverse-pops/combined_results/results_full.mt` (16.08 T)
+- Meta-analysis MatrixTable: `gs://ukb-diverse-pops/combined_results/meta_analysis.mt` (20.2 T)
 
 For convenience, all these files can be accessed by cloning this repo and accessing files programmatically:
 
@@ -90,4 +90,4 @@ Note that not every population was run for every variant or phenotype, so missin
 
 We also provide the following derived datasets for convenience:
 
-- Lambda GC per phenotype Table: gs://ukb-diverse-pops/combined_results/all_lambdas.ht (1.5 M)
+- Lambda GC per phenotype Table: `gs://ukb-diverse-pops/combined_results/all_lambdas.ht` (1.5 M)
