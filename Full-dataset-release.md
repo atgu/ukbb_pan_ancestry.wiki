@@ -60,10 +60,23 @@ Row key: [['locus', 'alleles']]
 ----------------------------------------
 ```
 
-The rows are indexed by locus and alleles, while the columns are indexed by phenotype (using a composite key of phenotype, coding, and trait type). Trait types have one of the following values:
+The rows are indexed by locus and alleles, while the columns are indexed by phenotype (using a composite key of phenotype, coding, and trait type). The column fields are packed in the `pheno_data` array which has one element per population that was run.
 
 ```
 phenotype_ht = mt.cols()
+phenotype_ht.show(2, truncate=50, width=100)
++---------+--------------+------------+----------------------------------------------------+
+| pheno   | coding       | trait_type | pheno_data                                         |
++---------+--------------+------------+----------------------------------------------------+
+| str     | str          | str        | array<struct{n_cases: int32, n_controls: int32,... |
++---------+--------------+------------+----------------------------------------------------+
+| "008"   | "both_sexes" | "phecode"  | [(215,6421,15029,7787,6059,"phecode","Intestina... |
+| "008.5" | "both_sexes" | "phecode"  | [(89,6421,3887,1905,1645,"phecode","Bacterial e... |
++---------+--------------+------------+----------------------------------------------------+
+```
+
+Trait types have one of the following values:
+```
 phenotype_ht.aggregate(hl.agg.counter(phenotype_ht.trait_type))
 # {'biomarkers': 30,
 #  'categorical': 3692,
