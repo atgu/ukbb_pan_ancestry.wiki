@@ -1,5 +1,17 @@
+The results of this analysis are released in two main formats:
+
 - Summary statistics MatrixTable: gs://ukb-diverse-pops/combined_results/results_full.mt (16.08 T)
 - Meta-analysis MatrixTable: gs://ukb-diverse-pops/combined_results/meta_analysis.mt (20.2 T)
+
+For convenience, all these files can be accessed by cloning this repo and accessing files programmatically:
+
+```
+from ukbb_pan_ancestry import *
+
+mt = hl.read_matrix_table(get_variant_results_path('full'))
+
+mt.describe()
+```
 
 The basic summary statistics have the following schema:
 
@@ -46,6 +58,12 @@ Entry fields:
 Column key: ['pheno', 'coding', 'trait_type']
 Row key: [['locus', 'alleles']]
 ----------------------------------------
+```
+
+The rows are indexed by locus and alleles, while the columns are indexed by phenotype (using a composite key of phenotype, coding, and trait type). Trait types have one of the following values:
+
+```
+TODO: agg
 ```
 
 Note that not every population was run for every variant or phenotype, so missing data is represented in different ways.
