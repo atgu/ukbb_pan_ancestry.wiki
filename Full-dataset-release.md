@@ -1,6 +1,6 @@
 The results of this analysis are released in two main files:
 
-- Summary statistics MatrixTable: `gs://ukb-diverse-pops/combined_results/results_full.mt` (16.08 T)
+- Summary statistics MatrixTable: `gs://ukb-diverse-pops/combined_results/results_full.mt` (12.58 T)
 - Meta-analysis MatrixTable: `gs://ukb-diverse-pops/combined_results/meta_analysis.mt` (20.2 T)
 
 For convenience, all these files can be accessed by cloning this repo and accessing files programmatically:
@@ -22,41 +22,37 @@ Column fields:
     'coding': str
     'trait_type': str
     'pheno_data': array<struct {
-        'n_cases': int32
-        'n_controls': int32
-        'n_cases_both_sexes': int64
-        'n_cases_females': int64
-        'n_cases_males': int64
-        'data_type': str
-        'meaning': str
-        'path': str
-        'saige_heritability': float64
-        'pop': str
+        n_cases: int32, 
+        n_controls: int32, 
+        saige_heritability: float64, 
+        pop: str
     }>
+    'meaning': str
+    'description': str
+    'n_cases_full_cohort_both_sexes': int64
+    'n_cases_full_cohort_females': int64
+    'n_cases_full_cohort_males': int64
 ----------------------------------------
 Row fields:
-    'locus': locus<grch37>
+    'locus': locus<GRCh37>
     'alleles': array<str>
     'gene': str
     'annotation': str
 ----------------------------------------
 Entry fields:
     'summary_stats': array<struct {
-        'AC_Allele2': float64
-        'AF_Allele2': float64
-        'imputationInfo': float64
-        'N': int32
-        'BETA': float64
-        'SE': float64
-        'Tstat': float64
-        '`p.value.NA`': float64
-        '`AF.Cases`': float64
-        '`AF.Controls`': float64
-        'Pvalue': float64
+        AF_Allele2: float64, 
+        imputationInfo: float64, 
+        BETA: float64, 
+        SE: float64, 
+        `p.value.NA`: float64, 
+        `AF.Cases`: float64, 
+        `AF.Controls`: float64, 
+        Pvalue: float64
     }>
 ----------------------------------------
 Column key: ['pheno', 'coding', 'trait_type']
-Row key: [['locus', 'alleles']]
+Row key: ['locus', 'alleles']
 ----------------------------------------
 ```
 
@@ -64,12 +60,12 @@ The rows are indexed by locus and alleles, while the columns are indexed by phen
 ```
 phenotype_ht = mt.cols()
 phenotype_ht.aggregate(hl.agg.counter(phenotype_ht.trait_type))
-# {'biomarkers': 30,
-#  'categorical': 3692,
-#  'continuous': 827,
+# {'continuous': 827,
+#  'biomarkers': 30,
 #  'icd_all': 934,
+#  'prescriptions': 402,
 #  'phecode': 1328,
-#  'prescriptions': 402}
+#  'categorical': 3692}
 ```
 
 The entry fields house the summary statistics themselves, and are packed in a similar fashion as the phenotype data (as an array of structs, corresponding to one per population, in the same order as `pheno_data`).
@@ -78,7 +74,7 @@ If your analysis does not immediately depend on simultaneously analyzing multipl
 ```
 mt = mt.annotate_cols(pheno_data=hl.zip_with_index(mt.pheno_data)).explode_cols('pheno_data')
 mt = mt.annotate_cols(pop_index=mt.pheno_data[0], pheno_data=mt.pheno_data[1])
-mt = mt.annotate_entries(summary_stats=mt.summary_stats[mt.pop_index])
+mt = mt.annotate_entries(summary_stats=mt.summary_stats[mt.pop_index]).drop('pop_index')
 # you can return to the original form by running: 
 # mt = mt.collect_cols_by_key()
 ```
@@ -105,54 +101,54 @@ phenotype_ht.show(truncate=50, width=95)
 | "008.52" | "both_sexes" | "phecode"  |                858 |                407487 |
 | "008.6"  | "both_sexes" | "phecode"  |               1114 |                407487 |
 +----------+--------------+------------+--------------------+-----------------------+
-+-------------------------------+----------------------------+--------------------------+
-| pheno_data.n_cases_both_sexes | pheno_data.n_cases_females | pheno_data.n_cases_males |
-+-------------------------------+----------------------------+--------------------------+
-|                         int64 |                      int64 |                    int64 |
-+-------------------------------+----------------------------+--------------------------+
-|                         15029 |                       7787 |                     6059 |
-|                         15029 |                       7787 |                     6059 |
-|                         15029 |                       7787 |                     6059 |
-|                         15029 |                       7787 |                     6059 |
-|                         15029 |                       7787 |                     6059 |
-|                          3887 |                       1905 |                     1645 |
-|                          3887 |                       1905 |                     1645 |
-|                          3887 |                       1905 |                     1645 |
-|                           957 |                        452 |                      443 |
-|                          1260 |                        668 |                      518 |
-+-------------------------------+----------------------------+--------------------------+
-+----------------------+--------------------------------------------+-----------------------+
-| pheno_data.data_type | pheno_data.meaning                         | pheno_data.path       |
-+----------------------+--------------------------------------------+-----------------------+
-| str                  | str                                        | str                   |
-+----------------------+--------------------------------------------+-----------------------+
-| "phecode"            | "Intestinal infection"                     | "infectious diseases" |
-| "phecode"            | "Intestinal infection"                     | "infectious diseases" |
-| "phecode"            | "Intestinal infection"                     | "infectious diseases" |
-| "phecode"            | "Intestinal infection"                     | "infectious diseases" |
-| "phecode"            | "Intestinal infection"                     | "infectious diseases" |
-| "phecode"            | "Bacterial enteritis"                      | "infectious diseases" |
-| "phecode"            | "Bacterial enteritis"                      | "infectious diseases" |
-| "phecode"            | "Bacterial enteritis"                      | "infectious diseases" |
-| "phecode"            | "Intestinal infection due to C. difficile" | "infectious diseases" |
-| "phecode"            | "Viral Enteritis"                          | "infectious diseases" |
-+----------------------+--------------------------------------------+-----------------------+
-+-------------------------------+----------------+
-| pheno_data.saige_heritability | pheno_data.pop |
-+-------------------------------+----------------+
-|                       float64 | str            |
-+-------------------------------+----------------+
-|                      3.55e-02 | "AFR"          |
-|                      4.85e-02 | "CSA"          |
-|                      1.45e-01 | "EAS"          |
-|                      3.05e-02 | "EUR"          |
-|                      1.96e-02 | "MID"          |
-|                      0.00e+00 | "AFR"          |
-|                      7.45e-02 | "CSA"          |
-|                      5.88e-02 | "EUR"          |
-|                      9.88e-02 | "EUR"          |
-|                      4.60e-02 | "EUR"          |
-+-------------------------------+----------------+
++-------------------------------+----------------+--------------------------------------------+
+| pheno_data.saige_heritability | pheno_data.pop | meaning                                    |
++-------------------------------+----------------+--------------------------------------------+
+|                       float64 | str            | str                                        |
++-------------------------------+----------------+--------------------------------------------+
+|                      3.55e-02 | "AFR"          | "Intestinal infection"                     |
+|                      4.85e-02 | "CSA"          | "Intestinal infection"                     |
+|                      1.45e-01 | "EAS"          | "Intestinal infection"                     |
+|                      3.05e-02 | "EUR"          | "Intestinal infection"                     |
+|                      1.96e-02 | "MID"          | "Intestinal infection"                     |
+|                      0.00e+00 | "AFR"          | "Bacterial enteritis"                      |
+|                      7.45e-02 | "CSA"          | "Bacterial enteritis"                      |
+|                      5.88e-02 | "EUR"          | "Bacterial enteritis"                      |
+|                      9.88e-02 | "EUR"          | "Intestinal infection due to C. difficile" |
+|                      4.60e-02 | "EUR"          | "Viral Enteritis"                          |
++-------------------------------+----------------+--------------------------------------------+
++-----------------------+--------------------------------+-----------------------------+
+| description           | n_cases_full_cohort_both_sexes | n_cases_full_cohort_females |
++-----------------------+--------------------------------+-----------------------------+
+| str                   |                          int64 |                       int64 |
++-----------------------+--------------------------------+-----------------------------+
+| "infectious diseases" |                          15029 |                        7787 |
+| "infectious diseases" |                          15029 |                        7787 |
+| "infectious diseases" |                          15029 |                        7787 |
+| "infectious diseases" |                          15029 |                        7787 |
+| "infectious diseases" |                          15029 |                        7787 |
+| "infectious diseases" |                           3887 |                        1905 |
+| "infectious diseases" |                           3887 |                        1905 |
+| "infectious diseases" |                           3887 |                        1905 |
+| "infectious diseases" |                            957 |                         452 |
+| "infectious diseases" |                           1260 |                         668 |
++-----------------------+--------------------------------+-----------------------------+
++---------------------------+
+| n_cases_full_cohort_males |
++---------------------------+
+|                     int64 |
++---------------------------+
+|                      6059 |
+|                      6059 |
+|                      6059 |
+|                      6059 |
+|                      6059 |
+|                      1645 |
+|                      1645 |
+|                      1645 |
+|                       443 |
+|                       518 |
++---------------------------+
 showing top 10 rows
 ```
 
@@ -160,6 +156,7 @@ Note that not every population was run for every variant or phenotype, so missin
 
 Now, the schema should look like:
 ```
+mt.describe()
 ----------------------------------------
 Column fields:
     'pheno': str
@@ -168,16 +165,14 @@ Column fields:
     'pheno_data': struct {
         n_cases: int32, 
         n_controls: int32, 
-        n_cases_both_sexes: int64, 
-        n_cases_females: int64, 
-        n_cases_males: int64, 
-        data_type: str, 
-        meaning: str, 
-        path: str, 
         saige_heritability: float64, 
         pop: str
     }
-    'pop_index': int32
+    'meaning': str
+    'description': str
+    'n_cases_full_cohort_both_sexes': int64
+    'n_cases_full_cohort_females': int64
+    'n_cases_full_cohort_males': int64
 ----------------------------------------
 Row fields:
     'locus': locus<GRCh37>
@@ -187,13 +182,10 @@ Row fields:
 ----------------------------------------
 Entry fields:
     'summary_stats': struct {
-        AC_Allele2: float64, 
         AF_Allele2: float64, 
         imputationInfo: float64, 
-        N: int32, 
         BETA: float64, 
         SE: float64, 
-        Tstat: float64, 
         `p.value.NA`: float64, 
         `AF.Cases`: float64, 
         `AF.Controls`: float64, 
