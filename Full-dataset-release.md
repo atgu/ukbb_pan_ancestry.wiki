@@ -166,8 +166,6 @@ phenotype_ht.show(truncate=40, width=85)
 |                       518 |
 +---------------------------+
 showing top 10 rows
-
-showing top 10 rows
 ```
 
 Note that not every population was run for every variant or phenotype, so missing data is represented in different ways. Before the `explode_cols` step, the arrays may be different lengths across phenotypes. After exploding the columns, each phenotype will have a different number of columns associated with it. For variant missingness (e.g. a monomorphic variant in one population), the values themselves will be missing.
