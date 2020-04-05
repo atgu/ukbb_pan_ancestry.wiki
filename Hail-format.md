@@ -3,7 +3,11 @@ The results of this analysis are released in two main files:
 - Summary statistics MatrixTable: `gs://ukb-diverse-pops/combined_results/results_full.mt` (12.58 T)
 - Meta-analysis MatrixTable: `gs://ukb-diverse-pops/combined_results/meta_analysis.mt` (20.2 T)
 
-For convenience, all these files can be accessed by cloning this repo and accessing files programmatically:
+We also provide the following derived datasets for convenience:
+
+- Lambda GC per phenotype Table: `gs://ukb-diverse-pops/combined_results/all_lambdas.ht` (1.5 M)
+
+These files can be accessed by cloning this repo and accessing them programmatically:
 
 ```
 from ukbb_pan_ancestry import *
@@ -218,7 +222,3 @@ mt = mt.annotate_cols(lambda_gc=hl.methods.statgen._lambda_gc_agg(mt.Pvalue),
                       n_vars=hl.agg.count_where(hl.is_defined(mt.Pvalue)))
 mt = mt.filter_cols((mt.trait_type == 'phecode') & (mt.lambda_gc > 0.9) & (mt.lambda_gc < 1.1))
 ```
-
-We also provide the following derived datasets for convenience:
-
-- Lambda GC per phenotype Table: `gs://ukb-diverse-pops/combined_results/all_lambdas.ht` (1.5 M)
