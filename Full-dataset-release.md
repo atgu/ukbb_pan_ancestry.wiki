@@ -84,7 +84,7 @@ Now the phenotype data is a bit more visible:
 You can explore the population-level data in more detail using:
 ```
 phenotype_ht = mt.cols()
-phenotype_ht.show(truncate=50, width=95)
+phenotype_ht.show(truncate=40, width=85)
 +----------+--------------+------------+--------------------+-----------------------+
 | pheno    | coding       | trait_type | pheno_data.n_cases | pheno_data.n_controls |
 +----------+--------------+------------+--------------------+-----------------------+
@@ -101,38 +101,54 @@ phenotype_ht.show(truncate=50, width=95)
 | "008.52" | "both_sexes" | "phecode"  |                858 |                407487 |
 | "008.6"  | "both_sexes" | "phecode"  |               1114 |                407487 |
 +----------+--------------+------------+--------------------+-----------------------+
-+-------------------------------+----------------+--------------------------------------------+
-| pheno_data.saige_heritability | pheno_data.pop | meaning                                    |
-+-------------------------------+----------------+--------------------------------------------+
-|                       float64 | str            | str                                        |
-+-------------------------------+----------------+--------------------------------------------+
-|                      3.55e-02 | "AFR"          | "Intestinal infection"                     |
-|                      4.85e-02 | "CSA"          | "Intestinal infection"                     |
-|                      1.45e-01 | "EAS"          | "Intestinal infection"                     |
-|                      3.05e-02 | "EUR"          | "Intestinal infection"                     |
-|                      1.96e-02 | "MID"          | "Intestinal infection"                     |
-|                      0.00e+00 | "AFR"          | "Bacterial enteritis"                      |
-|                      7.45e-02 | "CSA"          | "Bacterial enteritis"                      |
-|                      5.88e-02 | "EUR"          | "Bacterial enteritis"                      |
-|                      9.88e-02 | "EUR"          | "Intestinal infection due to C. difficile" |
-|                      4.60e-02 | "EUR"          | "Viral Enteritis"                          |
-+-------------------------------+----------------+--------------------------------------------+
-+-----------------------+--------------------------------+-----------------------------+
-| description           | n_cases_full_cohort_both_sexes | n_cases_full_cohort_females |
-+-----------------------+--------------------------------+-----------------------------+
-| str                   |                          int64 |                       int64 |
-+-----------------------+--------------------------------+-----------------------------+
-| "infectious diseases" |                          15029 |                        7787 |
-| "infectious diseases" |                          15029 |                        7787 |
-| "infectious diseases" |                          15029 |                        7787 |
-| "infectious diseases" |                          15029 |                        7787 |
-| "infectious diseases" |                          15029 |                        7787 |
-| "infectious diseases" |                           3887 |                        1905 |
-| "infectious diseases" |                           3887 |                        1905 |
-| "infectious diseases" |                           3887 |                        1905 |
-| "infectious diseases" |                            957 |                         452 |
-| "infectious diseases" |                           1260 |                         668 |
-+-----------------------+--------------------------------+-----------------------------+
++-------------------------------+----------------+
+| pheno_data.saige_heritability | pheno_data.pop |
++-------------------------------+----------------+
+|                       float64 | str            |
++-------------------------------+----------------+
+|                      3.55e-02 | "AFR"          |
+|                      4.85e-02 | "CSA"          |
+|                      1.45e-01 | "EAS"          |
+|                      3.05e-02 | "EUR"          |
+|                      1.96e-02 | "MID"          |
+|                      0.00e+00 | "AFR"          |
+|                      7.45e-02 | "CSA"          |
+|                      5.88e-02 | "EUR"          |
+|                      9.88e-02 | "EUR"          |
+|                      4.60e-02 | "EUR"          |
++-------------------------------+----------------+
++------------------------------------------+-----------------------+
+| meaning                                  | description           |
++------------------------------------------+-----------------------+
+| str                                      | str                   |
++------------------------------------------+-----------------------+
+| "Intestinal infection"                   | "infectious diseases" |
+| "Intestinal infection"                   | "infectious diseases" |
+| "Intestinal infection"                   | "infectious diseases" |
+| "Intestinal infection"                   | "infectious diseases" |
+| "Intestinal infection"                   | "infectious diseases" |
+| "Bacterial enteritis"                    | "infectious diseases" |
+| "Bacterial enteritis"                    | "infectious diseases" |
+| "Bacterial enteritis"                    | "infectious diseases" |
+| "Intestinal infection due to C. diffi... | "infectious diseases" |
+| "Viral Enteritis"                        | "infectious diseases" |
++------------------------------------------+-----------------------+
++--------------------------------+-----------------------------+
+| n_cases_full_cohort_both_sexes | n_cases_full_cohort_females |
++--------------------------------+-----------------------------+
+|                          int64 |                       int64 |
++--------------------------------+-----------------------------+
+|                          15029 |                        7787 |
+|                          15029 |                        7787 |
+|                          15029 |                        7787 |
+|                          15029 |                        7787 |
+|                          15029 |                        7787 |
+|                           3887 |                        1905 |
+|                           3887 |                        1905 |
+|                           3887 |                        1905 |
+|                            957 |                         452 |
+|                           1260 |                         668 |
++--------------------------------+-----------------------------+
 +---------------------------+
 | n_cases_full_cohort_males |
 +---------------------------+
@@ -149,6 +165,8 @@ phenotype_ht.show(truncate=50, width=95)
 |                       443 |
 |                       518 |
 +---------------------------+
+showing top 10 rows
+
 showing top 10 rows
 ```
 
