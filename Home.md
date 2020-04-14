@@ -4,13 +4,13 @@
 
 We are planning to release the summary statistics in two formats:
 
-- For one or a few phenotypes, we recommend using the phenotype-specific flat files: see further description [here]().
+- For one or a few phenotypes, we recommend using the phenotype-specific flat files: see further description [here](https://github.com/atgu/ukbb_pan_ancestry/wiki/Per-phenotype-files).
 
 - For analysis the full dataset (all phenotypes, all populations), the summary statistics are available in Hail formats: see further description [here](https://github.com/atgu/ukbb_pan_ancestry/wiki/Hail-format).
 
 ### Approach
 
-Analysis was done using [SAIGE](https://github.com/weizhouUMICH/SAIGE/wiki/Genetic-association-tests-using-SAIGE) implemented in [Hail batch](https://hail.is/docs/batch/index.html) to parallelize across populations, phenotypes, and regions of the genome. More details can be found [here]().
+Analysis was done using [SAIGE](https://github.com/weizhouUMICH/SAIGE/wiki/Genetic-association-tests-using-SAIGE) implemented in [Hail batch](https://hail.is/docs/batch/index.html) to parallelize across populations, phenotypes, and regions of the genome. More details can be found [here](https://github.com/atgu/ukbb_pan_ancestry/wiki/Batch-pipeline).
 
 The sample size for each population and the number of phenotypes run is as follows:
 
