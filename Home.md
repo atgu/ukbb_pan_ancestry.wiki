@@ -18,8 +18,6 @@ The sample size for each population and the number of phenotypes run is as follo
 +-------+-----------+----------+
 | pop   | n_samples | n_phenos |
 +-------+-----------+----------+
-| str   |     int64 |    int64 |
-+-------+-----------+----------+
 | "AFR" |      6700 |     2474 |
 | "AMR" |       991 |     1113 |
 | "CSA" |      8998 |     2753 |
