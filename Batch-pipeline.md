@@ -22,7 +22,7 @@ eid pheno1name pheno2name
 ```
 uploaded to `gs://ukb-diverse-pops/Phenotypes/Everyone/custom/TRAITTYPE_NAME.txt` (where `TRAITTYPE` is one of `categorical` or `continuous`).
 
-#### Step 1
+#### Step 1 - Load phenotype data
 
 This file can then be loaded using:
 ```
@@ -31,7 +31,7 @@ python load_phenotype_data.py --add_dataset TRAITTYPE_NAME
 
 If you do not have the google cloud connector installed, you can do this as a submission (`hailctl dataproc submit load_phenotype_data.py --add_dataset TRAITTYPE_NAME`); note that in either case, you will need to have the `ukb_common` and `ukbb_pan_ancestry` packages on your path. This script will make a backup copy of the existing phenotype MatrixTable and overwrite the master file with a new one including the new phenotype(s).
 
-#### Step 2
+#### Step 2 - Run tests
 
 You can then run the phenotype through the pipeline using batch (can do this locally since jobs are dispatched to the cloud anyway).
 
@@ -47,7 +47,7 @@ When the pipeline completes, the results will have been loaded into Hail Tables 
 
 This directory will also have `.txt` and `.log` files for each chunk run (can safely delete the `.txt` files at this point). Note that not all phenotypes may complete (especially if a SAIGE null model fails to converge).
 
-#### Step 3
+#### Step 3 - Load into Results MatrixTable
 
 Once in a while, to regenerate the MatrixTable, run:
 
