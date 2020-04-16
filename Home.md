@@ -10,7 +10,10 @@ We are planning to release the summary statistics in two formats:
 
 ### Approach
 
-Analysis was done using [SAIGE](https://github.com/weizhouUMICH/SAIGE/wiki/Genetic-association-tests-using-SAIGE) implemented in [Hail batch](https://hail.is/docs/batch/index.html) to parallelize across populations, phenotypes, and regions of the genome. More details can be found [here](https://github.com/atgu/ukbb_pan_ancestry/wiki/Batch-pipeline).
+Analysis was done using [SAIGE](https://github.com/weizhouUMICH/SAIGE/wiki/Genetic-association-tests-using-SAIGE) implemented in [Hail batch](https://hail.is/docs/batch/index.html) to parallelize across populations, phenotypes, and regions of the genome. More details can be found below:
+
+- Details about how we determined ancestry groups is [here]().
+- Description of GWAS pipeline and implementation is [here](https://github.com/atgu/ukbb_pan_ancestry/wiki/Batch-pipeline).
 
 The sample size for each population and the number of phenotypes run is as follows:
 
