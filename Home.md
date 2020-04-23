@@ -1,5 +1,7 @@
 ## Pan-ancestry GWAS of UKBiobank
 
+[FAQ's]() describe overarching study motivation and background.
+
 ### Release data
 
 We are planning to release the summary statistics in two formats:
