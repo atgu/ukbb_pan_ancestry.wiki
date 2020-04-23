@@ -1,6 +1,6 @@
 ## Pan-ancestry GWAS of UKBiobank
 
-[FAQ's]() describe overarching study motivation and background.
+[FAQ's](https://github.com/atgu/ukbb_pan_ancestry/wiki/FAQ's-for-diverse-ancestry-GWAS) describe overarching study motivation and background.
 
 ### Release data
 
