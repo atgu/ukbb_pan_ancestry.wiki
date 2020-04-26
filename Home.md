@@ -19,17 +19,13 @@ Analysis was done using [SAIGE](https://github.com/weizhouUMICH/SAIGE/wiki/Genet
 
 The sample size for each population and the number of phenotypes run is as follows:
 
-```
-+-------+-----------+----------+
-| pop   | n_samples | n_phenos |
-+-------+-----------+----------+
-| "AFR" |      6700 |     2474 |
-| "AMR" |       991 |     1113 |
-| "CSA" |      8998 |     2753 |
-| "EAS" |      2752 |     1620 |
-| "EUR" |    423837 |     7142 |
-| "MID" |      1614 |     1372 |
-+-------+-----------+----------+
-```
+| Population | Num. Individuals | Num. Phenotypes |
+|-----|-----------|----------|
+| AFR |      6700 |     2474 |
+| AMR |       991 |     1113 |
+| CSA |      8998 |     2753 |
+| EAS |      2752 |     1620 |
+| EUR |    423837 |     7142 |
+| MID |      1614 |     1372 |
 
 Each phenotype may have fewer samples run, depending on data missingness, which can be found in the [phenotype manifest](), or `n_cases` and `n_controls` in the Hail MatrixTable.
