@@ -7,7 +7,14 @@ We also provide the following derived datasets for convenience:
 
 - Lambda GC per phenotype Table: `gs://ukb-diverse-pops/combined_results/all_lambdas.ht` (1.5 M)
 
-These files can be accessed by cloning this repo and accessing them programmatically:
+These files can be accessed by cloning this and the https://github.com/Nealelab/ukb_common repo and accessing them programmatically:
+
+```
+%%bash
+git clone https://github.com/atgu/ukbb_pan_ancestry
+git clone https://github.com/Nealelab/ukb_common
+```
+
 
 ```
 from ukbb_pan_ancestry import *
