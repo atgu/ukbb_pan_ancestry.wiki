@@ -1,6 +1,17 @@
-## Pan-ancestry GWAS of UKBiobank
+## Pan-ancestry GWAS of UK Biobank
 
-[FAQ's](https://github.com/atgu/ukbb_pan_ancestry/wiki/FAQ's-for-diverse-ancestry-GWAS) are currently being written describing the overarching study motivation and background.
+[FAQ's](https://github.com/atgu/ukbb_pan_ancestry/wiki/FAQ's-for-diverse-ancestry-GWAS) are currently being written describing the overarching study motivation and background. 
+
+Participants have been divided into ancestry groups to account for population stratification in GWAS analyses. Throughout these docs, these ancestry groupings are referred to in their 3-letter ancestry codes derived from or closely related to those used in the 1000 Genomes Project and Human Genome Diversity Panel, as follows:
+
+- `EUR` = European ancestry
+- `CSA` = Central/South Asian ancestry
+- `AFR` = African ancestry
+- `EAS` = East Asian ancestry
+- `MID` = Middle Eastern ancestry
+- `AMR` = Admixed American ancestry
+ 
+These codes refer only to ancestry groupings used in GWAS, not necessarily other demographic or self-reported data.
 
 ### Release data
 
