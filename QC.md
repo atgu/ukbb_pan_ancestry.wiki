@@ -18,7 +18,13 @@ Pre-QC phenotype counts are:
 
 # Sample QC
 
+- Participants flagged with `putative.sex.chromosome.aneuploidy == 1`
+
 ## Ancestry definitions
+
+## Relatedness
+
+Within each population, we ran PC-Relate with `k=10` and `min_individual_maf=0.05`. To get the maximal set of unrelateds, we then ran `hl.maximal_independent_set` using Hail. We used these unrelated individuals to define the ancestry-specific PC space used as covariates, see below.
 
 # Variant QC
 
