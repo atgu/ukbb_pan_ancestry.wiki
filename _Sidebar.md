@@ -2,6 +2,7 @@
 - [FAQ's](https://github.com/atgu/ukbb_pan_ancestry/wiki/FAQ's-for-diverse-ancestry-GWAS)
 - [Per-phenotype files](https://github.com/atgu/ukbb_pan_ancestry/wiki/Per-phenotype-files)
 - [Hail format](https://github.com/atgu/ukbb_pan_ancestry/wiki/Hail-format)
-- [Ancestry groups](https://github.com/atgu/ukbb_pan_ancestry/wiki/Ancestry-groups)
+- [QC](https://github.com/atgu/ukbb_pan_ancestry/wiki/QC)
+  - [Ancestry groups](https://github.com/atgu/ukbb_pan_ancestry/wiki/Ancestry-groups)
 - [Batch pipeline](https://github.com/atgu/ukbb_pan_ancestry/wiki/Batch-pipeline)
 - [Changelog](https://github.com/atgu/ukbb_pan_ancestry/wiki/Changelog)
