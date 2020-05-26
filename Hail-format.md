@@ -1,7 +1,7 @@
 The results of this analysis are released in two main files:
 
-- Summary statistics MatrixTable: `gs://ukb-diverse-pops/combined_results/results_full.mt` (12.58 T)
-- Meta-analysis MatrixTable: `gs://ukb-diverse-pops/combined_results/meta_analysis.mt` (20.2 T)
+- Summary statistics MatrixTable: `gs://ukb-diverse-pops/combined_results/results_full.mt` (12.72 T)
+- Meta-analysis MatrixTable: `gs://ukb-diverse-pops/combined_results/meta_analysis.mt` (12.52 T)
 
 We also provide the following derived datasets for convenience:
 
