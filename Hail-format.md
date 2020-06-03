@@ -5,7 +5,7 @@ The results of this analysis are released in two main files:
 
 We also provide the following derived datasets for convenience:
 
-- Lambda GC per phenotype Table: `gs://ukb-diverse-pops/combined_results/all_lambdas.ht` (1.5 M)
+- Lambda GC per phenotype Table: `gs://ukb-diverse-pops-public/sumstats_qc_analysis/lambda/lambdas_full.ht` (880 K)
 
 These files can be accessed by cloning this and the https://github.com/Nealelab/ukb_common repo and accessing them programmatically:
 
