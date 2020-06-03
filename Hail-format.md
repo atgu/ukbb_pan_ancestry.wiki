@@ -19,7 +19,7 @@ git clone https://github.com/Nealelab/ukb_common
 ```
 from ukbb_pan_ancestry import *
 
-mt = hl.read_matrix_table(get_variant_results_path('full'))
+mt = load_final_sumstats_mt()
 
 mt.describe()
 ```
@@ -29,174 +29,26 @@ The basic summary statistics have the following schema:
 ```
 ----------------------------------------
 Column fields:
-    'pheno': str
-    'coding': str
     'trait_type': str
-    'pheno_data': array<struct {
-        n_cases: int32, 
-        n_controls: int32, 
-        saige_heritability: float64, 
-        pop: str
-    }>
-    'meaning': str
-    'description': str
-    'n_cases_full_cohort_both_sexes': int64
-    'n_cases_full_cohort_females': int64
-    'n_cases_full_cohort_males': int64
-----------------------------------------
-Row fields:
-    'locus': locus<GRCh37>
-    'alleles': array<str>
-    'gene': str
-    'annotation': str
-----------------------------------------
-Entry fields:
-    'summary_stats': array<struct {
-        AF_Allele2: float64, 
-        imputationInfo: float64, 
-        BETA: float64, 
-        SE: float64, 
-        `p.value.NA`: float64, 
-        `AF.Cases`: float64, 
-        `AF.Controls`: float64, 
-        Pvalue: float64
-    }>
-----------------------------------------
-Column key: ['pheno', 'coding', 'trait_type']
-Row key: ['locus', 'alleles']
-----------------------------------------
-```
-
-The rows are indexed by locus and alleles, while the columns are indexed by phenotype (using a composite key of phenotype, coding, and trait type). The column fields are packed in the `pheno_data` array which has one element per population that was run. Trait types have one of the following values:
-```
-phenotype_ht = mt.cols()
-phenotype_ht.aggregate(hl.agg.counter(phenotype_ht.trait_type))
-# {'continuous': 827,
-#  'biomarkers': 30,
-#  'icd_all': 934,
-#  'prescriptions': 402,
-#  'phecode': 1328,
-#  'categorical': 3692}
-```
-
-The entry fields house the summary statistics themselves, and are packed in a similar fashion as the phenotype data (as an array of structs, corresponding to one per population, in the same order as `pheno_data`).
-
-If your analysis does not immediately depend on simultaneously analyzing multiple populations, perhaps a more natural way to analyze the data is to split up the column data into one column per phenotype-population pair. To do so, run:
-```
-mt = mt.annotate_cols(pheno_data=hl.zip_with_index(mt.pheno_data)).explode_cols('pheno_data')
-mt = mt.annotate_cols(pop_index=mt.pheno_data[0], pheno_data=mt.pheno_data[1])
-mt = mt.annotate_entries(summary_stats=mt.summary_stats[mt.pop_index]).drop('pop_index')
-# you can return to the original form by running: 
-# mt = mt.collect_cols_by_key()
-```
-
-Now the phenotype data is a bit more visible:
-
-You can explore the population-level data in more detail using:
-```
-phenotype_ht = mt.cols()
-phenotype_ht.show(truncate=40, width=85)
-+----------+--------------+------------+--------------------+-----------------------+
-| pheno    | coding       | trait_type | pheno_data.n_cases | pheno_data.n_controls |
-+----------+--------------+------------+--------------------+-----------------------+
-| str      | str          | str        |              int32 |                 int32 |
-+----------+--------------+------------+--------------------+-----------------------+
-| "008"    | "both_sexes" | "phecode"  |                215 |                  6421 |
-| "008"    | "both_sexes" | "phecode"  |                326 |                  8550 |
-| "008"    | "both_sexes" | "phecode"  |                 53 |                  2656 |
-| "008"    | "both_sexes" | "phecode"  |              13044 |                407487 |
-| "008"    | "both_sexes" | "phecode"  |                 67 |                  1532 |
-| "008.5"  | "both_sexes" | "phecode"  |                 89 |                  6421 |
-| "008.5"  | "both_sexes" | "phecode"  |                 97 |                  8550 |
-| "008.5"  | "both_sexes" | "phecode"  |               3275 |                407487 |
-| "008.52" | "both_sexes" | "phecode"  |                858 |                407487 |
-| "008.6"  | "both_sexes" | "phecode"  |               1114 |                407487 |
-+----------+--------------+------------+--------------------+-----------------------+
-+-------------------------------+----------------+
-| pheno_data.saige_heritability | pheno_data.pop |
-+-------------------------------+----------------+
-|                       float64 | str            |
-+-------------------------------+----------------+
-|                      3.55e-02 | "AFR"          |
-|                      4.85e-02 | "CSA"          |
-|                      1.45e-01 | "EAS"          |
-|                      3.05e-02 | "EUR"          |
-|                      1.96e-02 | "MID"          |
-|                      0.00e+00 | "AFR"          |
-|                      7.45e-02 | "CSA"          |
-|                      5.88e-02 | "EUR"          |
-|                      9.88e-02 | "EUR"          |
-|                      4.60e-02 | "EUR"          |
-+-------------------------------+----------------+
-+------------------------------------------+-----------------------+
-| meaning                                  | description           |
-+------------------------------------------+-----------------------+
-| str                                      | str                   |
-+------------------------------------------+-----------------------+
-| "Intestinal infection"                   | "infectious diseases" |
-| "Intestinal infection"                   | "infectious diseases" |
-| "Intestinal infection"                   | "infectious diseases" |
-| "Intestinal infection"                   | "infectious diseases" |
-| "Intestinal infection"                   | "infectious diseases" |
-| "Bacterial enteritis"                    | "infectious diseases" |
-| "Bacterial enteritis"                    | "infectious diseases" |
-| "Bacterial enteritis"                    | "infectious diseases" |
-| "Intestinal infection due to C. diffi... | "infectious diseases" |
-| "Viral Enteritis"                        | "infectious diseases" |
-+------------------------------------------+-----------------------+
-+--------------------------------+-----------------------------+
-| n_cases_full_cohort_both_sexes | n_cases_full_cohort_females |
-+--------------------------------+-----------------------------+
-|                          int64 |                       int64 |
-+--------------------------------+-----------------------------+
-|                          15029 |                        7787 |
-|                          15029 |                        7787 |
-|                          15029 |                        7787 |
-|                          15029 |                        7787 |
-|                          15029 |                        7787 |
-|                           3887 |                        1905 |
-|                           3887 |                        1905 |
-|                           3887 |                        1905 |
-|                            957 |                         452 |
-|                           1260 |                         668 |
-+--------------------------------+-----------------------------+
-+---------------------------+
-| n_cases_full_cohort_males |
-+---------------------------+
-|                     int64 |
-+---------------------------+
-|                      6059 |
-|                      6059 |
-|                      6059 |
-|                      6059 |
-|                      6059 |
-|                      1645 |
-|                      1645 |
-|                      1645 |
-|                       443 |
-|                       518 |
-+---------------------------+
-showing top 10 rows
-```
-
-Note that not every population was run for every variant or phenotype, so missing data is represented in different ways. Before the `explode_cols` step, the arrays may be different lengths across phenotypes. After exploding the columns, each phenotype will have a different number of columns associated with it. For variant missingness (e.g. a monomorphic variant in one population), the values themselves will be missing.
-
-Now, the schema should look like:
-```
-mt.describe()
-----------------------------------------
-Column fields:
-    'pheno': str
+    'phenocode': str
+    'pheno_sex': str
     'coding': str
-    'trait_type': str
+    'modifier': str
     'pheno_data': struct {
         n_cases: int32, 
         n_controls: int32, 
-        saige_heritability: float64, 
-        pop: str
+        pop: str, 
+        heritability: float64, 
+        inv_normalized: bool, 
+        saige_version: str, 
+        lambda_gc: float64, 
+        n_variants: int64, 
+        n_sig_variants: int64
     }
-    'meaning': str
     'description': str
+    'description_more': str
+    'coding_description': str
+    'category': str
     'n_cases_full_cohort_both_sexes': int64
     'n_cases_full_cohort_females': int64
     'n_cases_full_cohort_males': int64
@@ -204,8 +56,32 @@ Column fields:
 Row fields:
     'locus': locus<GRCh37>
     'alleles': array<str>
-    'gene': str
-    'annotation': str
+    'rsid': str
+    'varid': str
+    'vep': struct {
+        ...
+    }
+    'freq': array<struct {
+        pop: str, 
+        ac: float64, 
+        af: float64, 
+        an: int64, 
+        gnomad_exomes_ac: int32, 
+        gnomad_exomes_af: float64, 
+        gnomad_exomes_an: int32, 
+        gnomad_genomes_ac: int32, 
+        gnomad_genomes_af: float64, 
+        gnomad_genomes_an: int32
+    }>
+    'pass_gnomad_exomes': bool
+    'pass_gnomad_genomes': bool
+    'n_passing_populations': int32
+    'high_quality': bool
+    'nearest_genes': array<struct {
+        gene_id: str, 
+        gene_name: str, 
+        within_gene: bool
+    }>
 ----------------------------------------
 Entry fields:
     'summary_stats': struct {
@@ -216,16 +92,185 @@ Entry fields:
         `p.value.NA`: float64, 
         `AF.Cases`: float64, 
         `AF.Controls`: float64, 
-        Pvalue: float64
+        Pvalue: float64, 
+        low_confidence: bool
     }
 ----------------------------------------
-Column key: ['pheno', 'coding', 'trait_type']
+Column key: ['trait_type', 'phenocode', 'pheno_sex', 'coding', 'modifier']
 Row key: ['locus', 'alleles']
 ----------------------------------------
 ```
-Now, the can be filtered and annotated as a more standard Hail MatrixTable:
+
+The columns are indexed by phenotype using a composite key of trait type, phenocode, pheno_sex, coding, and modifier.  Trait types have one of the values below. `phenocode` typically corresponds to the Field from UK Biobank, or the specific ICD code or phecode, or a custom moniker. `pheno_sex` designates which sexes were run, and is marked as `both_sexes` for most traits, though some phecodes were restricted to `females` or `males`. The `coding` field is primarily used for categorical variables, to indicate which one-hot encoding was used (e.g. [coding 2](http://biobank.ctsu.ox.ac.uk/showcase/coding.cgi?id=100434) for [field 1747](http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=1747)). Finally, `modifier` refers to any downstream modifications of the phenotype (e.g. `irnt` for inverse-rank normal transformation).
+
+By default, the MatrixTable loaded by `load_final_sumstats_mt` returns one column per phenotype-population pair. We can see the number of unique phenotypes for each `trait_type` by:
 ```
-mt = mt.annotate_cols(lambda_gc=hl.methods.statgen._lambda_gc_agg(mt.Pvalue),
-                      n_vars=hl.agg.count_where(hl.is_defined(mt.Pvalue)))
+phenotype_ht = mt.cols().collect_by_key()  # Converting into one element per phenotype
+phenotype_ht.group_by('trait_type').aggregate(n_phenos=hl.agg.count()).show()
++-----------------+----------+
+| trait_type      | n_phenos |
++-----------------+----------+
+| "biomarkers"    |       30 |
+| "categorical"   |     3669 |
+| "continuous"    |      820 |
+| "icd10"         |      915 |
+| "phecode"       |     1327 |
+| "prescriptions" |      445 |
++-----------------+----------+
+```
+You can explore the population-level data in more detail using:
+```
+phenotype_ht = mt.cols()
+phenotype_ht.show(truncate=40, width=85)
++--------------+-----------+--------------+--------+----------+--------------------+
+| trait_type   | phenocode | pheno_sex    | coding | modifier | pheno_data.n_cases |
++--------------+-----------+--------------+--------+----------+--------------------+
+| str          | str       | str          | str    | str      |              int32 |
++--------------+-----------+--------------+--------+----------+--------------------+
+| "biomarkers" | "30600"   | "both_sexes" | ""     | "irnt"   |               5759 |
+| "biomarkers" | "30600"   | "both_sexes" | ""     | "irnt"   |                856 |
+| "biomarkers" | "30600"   | "both_sexes" | ""     | "irnt"   |               7694 |
+| "biomarkers" | "30600"   | "both_sexes" | ""     | "irnt"   |               2340 |
+| "biomarkers" | "30600"   | "both_sexes" | ""     | "irnt"   |             367192 |
+| "biomarkers" | "30600"   | "both_sexes" | ""     | "irnt"   |               1364 |
+| "biomarkers" | "30610"   | "both_sexes" | ""     | "irnt"   |               6216 |
+| "biomarkers" | "30610"   | "both_sexes" | ""     | "irnt"   |                938 |
+| "biomarkers" | "30610"   | "both_sexes" | ""     | "irnt"   |               8422 |
+| "biomarkers" | "30610"   | "both_sexes" | ""     | "irnt"   |               2572 |
++--------------+-----------+--------------+--------+----------+--------------------+
++-----------------------+----------------+-------------------------+
+| pheno_data.n_controls | pheno_data.pop | pheno_data.heritability |
++-----------------------+----------------+-------------------------+
+|                 int32 | str            |                 float64 |
++-----------------------+----------------+-------------------------+
+|                    NA | "AFR"          |                2.54e-01 |
+|                    NA | "AMR"          |                1.13e-01 |
+|                    NA | "CSA"          |                2.41e-01 |
+|                    NA | "EAS"          |                6.13e-02 |
+|                    NA | "EUR"          |                6.45e-02 |
+|                    NA | "MID"          |                2.05e-01 |
+|                    NA | "AFR"          |                2.85e-01 |
+|                    NA | "AMR"          |                2.02e-01 |
+|                    NA | "CSA"          |                3.92e-01 |
+|                    NA | "EAS"          |                0.00e+00 |
++-----------------------+----------------+-------------------------+
++---------------------------+--------------------------+----------------------+
+| pheno_data.inv_normalized | pheno_data.saige_version | pheno_data.lambda_gc |
++---------------------------+--------------------------+----------------------+
+|                      bool | str                      |              float64 |
++---------------------------+--------------------------+----------------------+
+|                     false | "SAIGE_0.36.4"           |             1.03e+00 |
+|                     false | "SAIGE_0.36.4"           |             1.04e+00 |
+|                     false | "SAIGE_0.36.4"           |             9.98e-01 |
+|                     false | "SAIGE_0.36.4"           |             9.95e-01 |
+|                     false | "SAIGE_0.36.4"           |             1.41e+00 |
+|                     false | "SAIGE_0.36.4"           |             9.99e-01 |
+|                     false | "SAIGE_0.36.4"           |             1.02e+00 |
+|                     false | "SAIGE_0.36.4"           |             1.02e+00 |
+|                     false | "SAIGE_0.36.4"           |             1.02e+00 |
+|                     false | "SAIGE_0.36.4"           |             9.59e-01 |
++---------------------------+--------------------------+----------------------+
++-----------------------+---------------------------+------------------------+
+| pheno_data.n_variants | pheno_data.n_sig_variants | description            |
++-----------------------+---------------------------+------------------------+
+|                 int64 |                     int64 | str                    |
++-----------------------+---------------------------+------------------------+
+|              19174891 |                         1 | "Albumin"              |
+|               9660572 |                         0 | "Albumin"              |
+|              12514012 |                         7 | "Albumin"              |
+|               8702282 |                         0 | "Albumin"              |
+|              21020499 |                     38622 | "Albumin"              |
+|              12296019 |                         0 | "Albumin"              |
+|              19351952 |                       399 | "Alkaline phosphatase" |
+|               9905980 |                         3 | "Alkaline phosphatase" |
+|              12681888 |                       783 | "Alkaline phosphatase" |
+|               8859024 |                       131 | "Alkaline phosphatase" |
++-----------------------+---------------------------+------------------------+
++------------------+--------------------+------------------------------------------+
+| description_more | coding_description | category                                 |
++------------------+--------------------+------------------------------------------+
+| str              | str                | str                                      |
++------------------+--------------------+------------------------------------------+
+| NA               | NA                 | "Biological samples > Assay results >... |
+| NA               | NA                 | "Biological samples > Assay results >... |
+| NA               | NA                 | "Biological samples > Assay results >... |
+| NA               | NA                 | "Biological samples > Assay results >... |
+| NA               | NA                 | "Biological samples > Assay results >... |
+| NA               | NA                 | "Biological samples > Assay results >... |
+| NA               | NA                 | "Biological samples > Assay results >... |
+| NA               | NA                 | "Biological samples > Assay results >... |
+| NA               | NA                 | "Biological samples > Assay results >... |
+| NA               | NA                 | "Biological samples > Assay results >... |
++------------------+--------------------+------------------------------------------+
++--------------------------------+-----------------------------+
+| n_cases_full_cohort_both_sexes | n_cases_full_cohort_females |
++--------------------------------+-----------------------------+
+|                          int64 |                       int64 |
++--------------------------------+-----------------------------+
+|                         422605 |                      208336 |
+|                         422605 |                      208336 |
+|                         422605 |                      208336 |
+|                         422605 |                      208336 |
+|                         422605 |                      208336 |
+|                         422605 |                      208336 |
+|                         461525 |                      229156 |
+|                         461525 |                      229156 |
+|                         461525 |                      229156 |
+|                         461525 |                      229156 |
++--------------------------------+-----------------------------+
++---------------------------+
+| n_cases_full_cohort_males |
++---------------------------+
+|                     int64 |
++---------------------------+
+|                    179998 |
+|                    179998 |
+|                    179998 |
+|                    179998 |
+|                    179998 |
+|                    179998 |
+|                    194910 |
+|                    194910 |
+|                    194910 |
+|                    194910 |
++---------------------------+
+showing top 10 rows
+```
+
+More information about the GWAS run is found in the `pheno_data` struct. By default, when loading using `load_final_sumstats_mt`, the best practice QC parameters are used, which removes traits with a lambda GC < 0.5 or > 2. If this is undesirable, use `load_final_sumstats_mt(filter_phenos=False)`.
+
+The rows are indexed by locus and alleles. Direct annotations can be found in the `vep` schema, but we also provide a `nearest_genes` annotation for ease of analysis. Additionally, variant QC annotations are provided in the `high_quality` field (which is filtered to by default using `load_final_sumstats_mt` and can be switched off in the `filter_variants` parameter in that function).
+
+The entry fields house the summary statistics themselves. Note that there is a `low_confidence` annotation that indicates a possible low-quality association test (allele count in cases or controls <= 3, or overall minor allele count < 20).
+
+The resulting dataset can be filtered and annotated as a standard Hail MatrixTable:
+```
 mt = mt.filter_cols((mt.trait_type == 'phecode') & (mt.lambda_gc > 0.9) & (mt.lambda_gc < 1.1))
 ```
+
+The meta-analysis results are in a similarly structured file:
+```
+meta_mt = hl.read_matrix_table(get_meta_analysis_results_path())
+```
+Here, the results are provided in an array, which includes the all-available-population meta-analysis in the 0th element `meta_mt.meta_analysis[0]` and leave-one-out meta-analyses in the remainder of the array.
+```
+Entry fields:
+    'meta_analysis': array<struct {
+        BETA: float64, 
+        SE: float64, 
+        Pvalue: float64, 
+        Q: float64, 
+        Pvalue_het: float64, 
+        N: int32, 
+        N_pops: int32, 
+        AF_Allele2: float64, 
+        AF_Cases: float64, 
+        AF_Controls: float64
+    }>
+```
+We also provide a function to annotate the overall sumstats MatrixTable with the largest meta-analysis for that phenotype.
+```
+mt = load_final_sumstats_mt()
+mt = annotate_mt_with_largest_meta_analysis(mt)
+```
+If your analysis requires the simultaneous analysis of summary statistics from multiple populations (and not the meta-analysis), you can load the data with a similar structure to the meta-analysis MatrixTable (one column per phenotype, with population information packed into an array of entries and columns) using `load_final_sumstats_mt(separate_columns_by_pop=False)`.
