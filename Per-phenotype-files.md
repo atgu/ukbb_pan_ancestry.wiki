@@ -12,7 +12,7 @@ The first 5 fields are guaranteed to be unique.
 
 `trait_type`: One of the following: continuous, biomarkers, prescriptions, icd10, phecode, categorical  
 
-`phenocode`: The code for the phenotype (for continuous, biomarkers, and categorical traits, this corresponds to the field ID as described by UKB, e.g. 21001 for BMI: http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=21001)
+`phenocode`: The code for the phenotype (for continuous, biomarkers, and categorical traits, this corresponds to the field ID as described by UKB, e.g. [21001 for BMI](http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=21001))
 
 `pheno_sex`: Indicating whether the phenotype was run for both sexes (`pheno_sex`="both_sexes") or in just females (`pheno_sex`="females") or males (`pheno_sex`="males"). In 0.1, this is only differentiated for phecodes.
 
@@ -20,13 +20,13 @@ The first 5 fields are guaranteed to be unique.
 
 `modifier`: Refers to any miscellaneous downstream modifications of the phenotype (e.g. `irnt` for inverse-rank normal transformation). If the phenotype is updated, this field can be used to denote the update (e.g. the particular wave of COVID-19 data used).
 
-`description`: A shorter description of the phenotype (for continuous, biomarkers, and categorical variables, corresponds to the Description on the showcase: http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=30600). For phecodes, this is the "description" column in the [phecodes definition file](https://github.com/atgu/ukbb_pan_ancestry/blob/master/data/PHECODE_v1.2b1_INFO_20200109.txt).
+`description`: A shorter description of the phenotype (for continuous, biomarkers, and categorical variables, corresponds to the Description on the [showcase](http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=30600)). For phecodes, this is the "description" column in the [phecodes definition file](https://github.com/atgu/ukbb_pan_ancestry/blob/master/data/PHECODE_v1.2b1_INFO_20200109.txt).
 
-`description_more`: A longer description of the phenotype (for continuous and categorical variables, corresponds to the Notes page on the showcase: http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=30600).
+`description_more`: A longer description of the phenotype (for continuous and categorical variables, corresponds to the Notes page on the [showcase](http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=30600)).
 
-`coding_description`: For categorical variables, a description of the particular coding that was used (the Meaning column on the showcase page for that coding: http://biobank.ctsu.ox.ac.uk/showcase/coding.cgi?id=100434).
+`coding_description`: For categorical variables, a description of the particular coding that was used (the Meaning column on the showcase page for that [coding](http://biobank.ctsu.ox.ac.uk/showcase/coding.cgi?id=100434)).
 
-`category`: A categorization of the phenotype. For continuous, biomarkers, and categorical traits, this corresponds to the Category at the top of the showcase page: http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=30600). For ICD codes, this corresponds to the Chapter of the ICD code; for phecodes, this is the "group" column in the [phecodes definition file](https://github.com/atgu/ukbb_pan_ancestry/blob/master/data/PHECODE_v1.2b1_INFO_20200109.txt); for prescriptions, this corresponds to a semi-manual categorization of prescription drugs.
+`category`: A categorization of the phenotype. For continuous, biomarkers, and categorical traits, this corresponds to the Category at the top of the [showcase page](http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=30600)). For ICD codes, this corresponds to the Chapter of the ICD code; for phecodes, this is the "group" column in the [phecodes definition file](https://github.com/atgu/ukbb_pan_ancestry/blob/master/data/PHECODE_v1.2b1_INFO_20200109.txt); for prescriptions, this corresponds to a semi-manual categorization of prescription drugs.
 
 ### Case and ancestry fields
 
