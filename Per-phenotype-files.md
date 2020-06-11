@@ -26,7 +26,7 @@ The first 5 fields are guaranteed to be unique.
 
 `coding_description`: For categorical variables, a description of the particular coding that was used (the Meaning column on the showcase page for that [coding](http://biobank.ctsu.ox.ac.uk/showcase/coding.cgi?id=100434)).
 
-`category`: A categorization of the phenotype. For continuous, biomarkers, and categorical traits, this corresponds to the Category at the top of the [showcase page](http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=30600)). For ICD codes, this corresponds to the Chapter of the ICD code; for phecodes, this is the "group" column in the [phecodes definition file](https://github.com/atgu/ukbb_pan_ancestry/blob/master/data/PHECODE_v1.2b1_INFO_20200109.txt); for prescriptions, this corresponds to a semi-manual categorization of prescription drugs.
+`category`: A categorization of the phenotype. For continuous, biomarkers, and categorical traits, this corresponds to the Category at the top of the [showcase page](http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=30600). For ICD codes, this corresponds to the Chapter of the ICD code; for phecodes, this is the "group" column in the [phecodes definition file](https://github.com/atgu/ukbb_pan_ancestry/blob/master/data/PHECODE_v1.2b1_INFO_20200109.txt); for prescriptions, this corresponds to a semi-manual categorization of prescription drugs.
 
 ### Case and ancestry fields
 
