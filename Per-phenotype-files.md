@@ -1,4 +1,10 @@
-# Fields
+# Overview
+
+Per-phenotype files are summary statistics files containing meta-analyzed and single-ancestry GWAS results. 
+
+Phenotype-level statistics can be found in the phenotype manifest.
+
+# Per-phenotype file fields
 
 ### Variant fields
 
