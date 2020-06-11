@@ -81,8 +81,6 @@ Phenotype-level statistics can be found in the [phenotype manifest](#phenotype-m
 ### Population-specific fields
 > Note: The variable `pop` is a placeholder for a 3-letter ancestry code. For example, `n_cases_AFR` is the number of cases with AFR ancestry. 
 
-> Note: If an entry is An ancestry-specific column is only included in the file if a GWAS was run for that ancestry. For example, a trait that was only GWASed in AMR and CSA samples will only have the fields `af_AMR`, `af_CSA`, `beta_AMR`, `beta_CSA`, etc.
-
 `n_cases_{pop}`:  
 
 `n_controls_{pop}`:  
