@@ -25,6 +25,8 @@ Phenotype-level statistics can be found in the phenotype manifest: `gs://ukb-div
 
 `category`:
 
+### Case and ancestry fields
+
 `n_cases_full_cohort_both_sexes`: Number of cases across all ancestry groups, females and males combined.
 
 `n_cases_full_cohort_females`: Number of female cases across all ancestry groups.
@@ -38,9 +40,9 @@ Phenotype-level statistics can be found in the phenotype manifest: `gs://ukb-div
 ### Population-specific fields
 > Note: The variable `pop` is a placeholder for a 3-letter ancestry code. For example, `n_cases_AFR` is the number of cases with AFR ancestry. 
 
-`n_cases_{pop}`:  
+`n_cases_{pop}`:  Number of `pop` cases.
 
-`n_controls_{pop}`:  
+`n_controls_{pop}`:  Number of `pop` controls.
 
 `saige_heritability_{pop}`:  
 
@@ -48,7 +50,7 @@ Phenotype-level statistics can be found in the phenotype manifest: `gs://ukb-div
 
 ### File location
 
-`filename`
+`filename`: Location of file as Dropbox link.
 
 # Per-phenotype file fields
 
