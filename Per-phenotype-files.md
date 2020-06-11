@@ -7,23 +7,26 @@ Phenotype information can be found in the phenotype manifest: `gs://ukb-diverse-
 # Phenotype manifest fields
 
 ### Phenotype ID fields
+
+The first 5 fields are guaranteed to be unique.
+
 `trait_type`: One of the following: continuous, biomarkers, prescriptions, icd10, phecode, categorical  
 
-`phenocode`: Code for phenotype
+`phenocode`: The code for the phenotype (for continuous, biomarkers, and categorical traits, this corresponds to the field ID as described by UKB, e.g. 21001 for BMI: http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=21001)
 
-`pheno_sex`: Indicating whether the phenotype was run for both sexes (`pheno_sex`="both_sexes") or in just females (`pheno_sex`="females") or males (`pheno_sex`="males").  
+`pheno_sex`: Indicating whether the phenotype was run for both sexes (`pheno_sex`="both_sexes") or in just females (`pheno_sex`="females") or males (`pheno_sex`="males"). In 0.1, this is only differentiated for phecodes.
 
-`coding`: 
+`coding`: For categorical variables, this corresponds to the coding that was used (e.g. [coding 2](http://biobank.ctsu.ox.ac.uk/showcase/coding.cgi?id=100434) for [field 1747](http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=1747)). For all other `trait_type`s, this field is blank.
 
-`modifier`: 
+`modifier`: Refers to any miscellaneous downstream modifications of the phenotype (e.g. `irnt` for inverse-rank normal transformation). If the phenotype is updated, this field can be used to denote the update (e.g. the particular wave of COVID-19 data used).
 
-`description`: 
+`description`: A shorter description of the phenotype (for continuous, biomarkers, and categorical variables, corresponds to the Description on the showcase: http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=30600). For phecodes, this is the "description" column in the [phecodes definition file](https://github.com/atgu/ukbb_pan_ancestry/blob/master/data/PHECODE_v1.2b1_INFO_20200109.txt).
 
-`description_more`: 
+`description_more`: A longer description of the phenotype (for continuous and categorical variables, corresponds to the Notes page on the showcase: http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=30600).
 
-`coding_description`: 
+`coding_description`: For categorical variables, a description of the particular coding that was used (the Meaning column on the showcase page for that coding: http://biobank.ctsu.ox.ac.uk/showcase/coding.cgi?id=100434).
 
-`category`:
+`category`: A categorization of the phenotype. For continuous, biomarkers, and categorical traits, this corresponds to the Category at the top of the showcase page: http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=30600). For ICD codes, this corresponds to the Chapter of the ICD code; for phecodes, this is the "group" column in the [phecodes definition file](https://github.com/atgu/ukbb_pan_ancestry/blob/master/data/PHECODE_v1.2b1_INFO_20200109.txt); for prescriptions, this corresponds to a semi-manual categorization of prescription drugs.
 
 ### Case and ancestry fields
 
@@ -40,13 +43,13 @@ Phenotype information can be found in the phenotype manifest: `gs://ukb-diverse-
 ### Population-specific fields
 > Note: The variable `pop` is a placeholder for a 3-letter ancestry code. For example, `n_cases_AFR` is the number of cases with AFR ancestry. 
 
-`n_cases_{pop}`:  Number of `pop` cases.
+`n_cases_{pop}`: Number of `pop` cases.
 
-`n_controls_{pop}`:  Number of `pop` controls.
+`n_controls_{pop}`: Number of `pop` controls.
 
-`saige_heritability_{pop}`:  
+`saige_heritability_{pop}`: The heritability as estimated by SAIGE: note that this is likely not well-calibrated for binary traits, or traits with high heritabilities. A second estimate of heritability from LD score regression is coming soon.
 
-`lambda_gc_{pop}`:  
+`lambda_gc_{pop}`: The genomic control (lambda GC) calculated from the summary statistics for `pop` with low-confidence statistics removed and only considering high-quality variants.
 
 ### File location
 
