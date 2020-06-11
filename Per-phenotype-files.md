@@ -93,7 +93,6 @@ The first 5 fields are guaranteed to be unique.
 `pval_{pop}`: p-value of `beta_{pop}` significance test.
 
 `low_confidence_{pop}`: Boolean flag indicating low confidence for `pop` based on the following heuristics:
-- ...
 - Alternate allele count in cases <= 3
 - Alternate allele count in controls <= 3
 - Minor allele count (cases and controls combined) <= 20
