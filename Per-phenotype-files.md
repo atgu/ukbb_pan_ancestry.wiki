@@ -2,7 +2,7 @@
 
 [Per-phenotype files](#Per-phenotype-file-fields) are summary statistics files containing meta-analyzed and single-ancestry GWAS results. The files are in: `gs://ukb-diverse-pops/sumstats_flat_files/`
 
-Phenotype-level statistics can be found in the phenotype manifest: `gs://ukb-diverse-pops/combined_results/phenotype_manifest.tsv.bgz`
+Phenotype-level information can be found in the phenotype manifest: `gs://ukb-diverse-pops/combined_results/phenotype_manifest.tsv.bgz`
 
 # Phenotype manifest fields
 
