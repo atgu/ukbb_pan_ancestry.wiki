@@ -23,7 +23,9 @@
 `pval_heterogeneity`: p-value from heterogeneity test of meta-analysis.
 
 ### Population-specific fields
-> Note: The variable `pop` used in this section is a placeholder for a 3-letter ancestry code. For example, `af_AFR` is the alternate allele frequency for AFR samples included in the GWAS of this phenotype.
+> Note: The variable `pop` used in this section is a placeholder for a 3-letter ancestry code. For example, `af_AFR` is the alternate allele frequency for AFR samples included in the GWAS of this phenotype. 
+
+> Note: An ancestry-specific column is only included in the file if a GWAS was run for that ancestry. For example, a trait that was only GWASed in AMR and CSA samples will only have the fields `af_AMR`, `af_CSA`, `beta_AMR`, `beta_CSA`, etc.
 
 `af_{pop}`: Alternate allele frequency for `pop` samples included in the GWAS of this phenotype.
 
