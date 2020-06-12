@@ -53,7 +53,7 @@ The first 5 fields are guaranteed to be unique.
 
 ### File location
 
-`filename`: Name of summary statistics file. All files are block compressed and tab delimited, with extension "tsv.bgz".
+`filename`: Name of summary statistics file. All files are block compressed and tab delimited.
 
 `dropbox_link`: Location of file as Dropbox link.
 
