@@ -43,9 +43,9 @@ The first 5 fields are guaranteed to be unique.
 ### Population-specific fields
 > Note: The variable `pop` is a placeholder for a 3-letter ancestry code. For example, `n_cases_AFR` is the number of cases with AFR ancestry. 
 
-`n_cases_{pop}`: Number of `pop` cases.
+`n_cases_{pop}`: Number of cases with `pop` ancestry.
 
-`n_controls_{pop}`: Number of `pop` controls.
+`n_controls_{pop}`: Number of controls with `pop` ancestry.
 
 `saige_heritability_{pop}`: The heritability as estimated by SAIGE: note that this is likely not well-calibrated for binary traits, or traits with high heritabilities. A second estimate of heritability from LD score regression is coming soon.
 
