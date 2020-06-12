@@ -1,7 +1,8 @@
 # Phenotypes
 
 - We ran PHESANT on continuous (including biomarker) and categorical phenotypes. This performed inverse-rank normal transformation (IRNT) of all continuous traits within each ancestry group.
-- We did not run PHESANT on ICD-10 codes or prescription data. We constructed Phecodes from ICD-9 and ICD-10 codes.
+- We did not run PHESANT on ICD-10 codes or prescription data.
+- We constructed [Phecodes](https://phewascatalog.org/phecodes_icd10) from ICD-9 and ICD-10 codes using [our custom script](https://github.com/atgu/ukbb_pan_ancestry/blob/master/assign_phecodes.py) based on the interim outputs of the [createUKBphenome](https://github.com/umich-cphds/createUKBphenome) scripts. ICD-9 codes include primary codes (data field: 41203) and secondary codes (41205), and ICD-10 codes include primary codes (41202), secondary codes (41204), external codes (41201), and cause of death codes (40001).
 - For binary traits, we required at least 50 cases in each population except EUR given the larger sample size. In EUR, we required at least 100 cases.
 - Prescription data was extracted from UKB data field 42039 and processed through a custom pipeline to harmonize data.
 - Special treatment of some phenotypes was applied, including for those related to COVID-19 as well as custom phenotype combinations such as waist-hip ratio (phenotype computed from UKB code 48 / 49, then IRNT).
