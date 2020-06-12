@@ -53,7 +53,9 @@ The first 5 fields are guaranteed to be unique.
 
 ### File location
 
-`filename`: Location of file as Dropbox link.
+`filename`: Name of summary statistics file. All files are block-compressed and tab-delimited, with extension "tsv.bgz".
+
+`dropbox_link`: Location of file as Dropbox link.
 
 # Per-phenotype file fields
 
