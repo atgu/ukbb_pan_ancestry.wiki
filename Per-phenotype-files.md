@@ -136,9 +136,9 @@ As in [per-phenotype files](#Per-phenotype-files).
 ### Population-specific fields
 > Note: The variable `pop` used in this section is a placeholder for a 3-letter ancestry code. For example, `af_AFR` is the alternate allele frequency for AFR individuals in the whole dataset.
 
-`ac_{pop}`: The alternate allele count for this variant across all individuals in `pop`.
+`ac_{pop}`: The alternate allele count for this variant across all individuals in `pop`. Defined as `af_{pop} * an_{pop}`.
 
-`af_{pop}`: The alternate allele frequency for this variant across all individuals in `pop`.
+`af_{pop}`: The alternate allele frequency for this variant across all individuals in `pop`. The mean `dosage` divided by two.
 
 `an_{pop}`: The alternate allele number for this variant. This is twice the number of `pop` individuals with a defined genotype at this site.
 
