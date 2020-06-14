@@ -1,6 +1,6 @@
 # Overview
 
-The data are released in 7,256 flat files, one for each phenotype, and a corresponding tabix index file. These files are released on Dropbox (links available in the phenotype manifest file).
+The data are released in 7,256 flat files, one for each phenotype, and a corresponding tabix index file for each. These files are available on Dropbox (for large-scale analysis, we recommend using the [Hail format](Hail-format) files on Google Cloud).
 
 The files are named with respect to their `trait_type`, `phenocode`, and a combination of `pheno_sex`, `coding`, or `modifier`. To find a specific phenotype, we suggest starting with the [phenotype manifest]() (or on [Google Cloud](`gs://ukb-diverse-pops/combined_results/phenotype_manifest.tsv.bgz`)). Search for your phenotype(s) of interest and use the paths indicated to download the summary statistics. More information about the phenotype manifest file can be found [here]().
 
