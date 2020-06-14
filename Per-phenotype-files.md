@@ -87,7 +87,7 @@ The per-phenotype files are `tsv.bgz` files are (b)gzipped: they can either be u
 
 `pval_heterogeneity`: p-value from heterogeneity test of meta-analysis.
 
-### Population-specific fields
+### Population-specific fields  {: #low-confidence }
 > Note: The variable `pop` used in this section is a placeholder for a 3-letter ancestry code. For example, `af_AFR` is the alternate allele frequency for AFR samples included in the GWAS of this phenotype. 
 
 > Note: An ancestry-specific column is only included in the file if a GWAS was run for that ancestry. For example, a trait that was only GWASed in AMR and CSA samples will only have the fields `af_AMR`, `af_CSA`, `beta_AMR`, `beta_CSA`, etc.
@@ -100,7 +100,7 @@ The per-phenotype files are `tsv.bgz` files are (b)gzipped: they can either be u
 
 `pval_{pop}`: p-value of `beta_{pop}` significance test.
 
-`low_confidence_{pop}`: Boolean flag indicating low confidence for `pop` based on the following heuristics: {: #low-confidence }
+`low_confidence_{pop}`: Boolean flag indicating low confidence for `pop` based on the following heuristics:
 - Alternate allele count in cases <= 3
 - Alternate allele count in controls <= 3
 - Minor allele count (cases and controls combined) <= 20
