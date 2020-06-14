@@ -2,11 +2,13 @@
 
 The data are released in 7,256 flat files, one for each phenotype, and a corresponding tabix index file for each. These files are available on Dropbox (for large-scale analysis, we recommend using the [Hail format](Hail-format) files on Google Cloud).
 
-The files are named with respect to their `trait_type`, `phenocode`, and a combination of `pheno_sex`, `coding`, or `modifier`. To find a specific phenotype, we suggest starting with the [phenotype manifest](). Search for your phenotype(s) of interest and use the paths indicated to download the summary statistics. More information about the phenotype manifest file can be found [here](#Phenotype-manifest-fields).
+The files are named with respect to their `trait_type`, `phenocode`, and a combination of `pheno_sex`, `coding`, or `modifier`. To find a specific phenotype, we suggest starting with the [phenotype manifest](). Search for your phenotype(s) of interest and use the paths indicated to download the summary statistics. More information about the phenotype manifest file can be found [here](#Phenotype-manifest-file).
 
-The [per-phenotype files](#Per-phenotype-file-fields) are summary statistics files containing meta-analyzed and single-ancestry GWAS results. The per-phenotype files are `tsv.bgz` files are (b)gzipped: they can either be unzipped (`zcat file.tsv.bgz > file.txt`), or read natively in R (`read_delim(gzfile('file.tsv.bgz'), delim='\t')`) and Python (`gzip.open('file.tsv.bgz')`).
+The [per-phenotype files](#Per-phenotype-files) are summary statistics files containing meta-analyzed and single-ancestry GWAS results. We especially draw users towards the `low_confidence` field, which includes some (non-exhaustive) basic quality control filters.
 
-# Phenotype manifest fields
+Finally, the [variant manifest file](#Variant-manifest-file) includes .
+
+# Phenotype manifest file
 
 ### Phenotype ID fields
 
@@ -59,7 +61,9 @@ The first 5 fields are guaranteed to be unique.
 
 `dropbox_link`: Location of file as Dropbox link.
 
-# Per-phenotype file fields
+# Per-phenotype files
+
+The per-phenotype files are `tsv.bgz` files are (b)gzipped: they can either be unzipped (`zcat file.tsv.bgz > file.txt`), or read natively in R (`read_delim(gzfile('file.tsv.bgz'), delim='\t')`) and Python (`gzip.open('file.tsv.bgz')`).
 
 ### Variant fields
 
@@ -101,4 +105,16 @@ The first 5 fields are guaranteed to be unique.
 - Alternate allele count in controls <= 3
 - Minor allele count (cases and controls combined) <= 20
 
+# Variant manifest file
 
+### Variant fields
+
+As in [per-phenotype files](#Per-phenotype-files).
+
+`chr`: Chromosome of the variant.
+
+`pos`: Position of the variant in GRCh37 coordinates.
+
+`ref`: Reference allele on the forward strand.
+
+`alt`: Alternate allele (not necessarily minor allele). Used as effect allele for GWAS.
