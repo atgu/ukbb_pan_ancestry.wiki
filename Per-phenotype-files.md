@@ -136,11 +136,11 @@ As in [per-phenotype files](#Per-phenotype-files).
 ### Population-specific fields
 > Note: The variable `pop` used in this section is a placeholder for a 3-letter ancestry code. For example, `af_AFR` is the alternate allele frequency for AFR individuals in the whole dataset.
 
-`ac_{pop}`: The alternate allele count for this variant.
+`ac_{pop}`: The alternate allele count for this variant across all individuals in `pop`.
 
-`af_{pop}`: The alternate allele frequency for this variant.
+`af_{pop}`: The alternate allele frequency for this variant across all individuals in `pop`.
 
-`an_{pop}`: The alternate allele number for this variant. This is twice the number of individuals with a defined genotype at this site.
+`an_{pop}`: The alternate allele number for this variant. This is twice the number of `pop` individuals with a defined genotype at this site.
 
 `gnomad_genomes_ac_{pop}`: The alternate allele count for this variant in the nearest gnomAD population: AFR, EAS, and AMR are matched as-is, while EUR is matched to the "North-West European" subset of gnomAD (not available for CSA or MID, as these populations are not in gnomAD v2 genomes).
 
