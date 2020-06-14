@@ -4,9 +4,9 @@ The data are released in 7,256 flat files, one for each phenotype, and a corresp
 
 The files are named with respect to their `trait_type`, `phenocode`, and a combination of `pheno_sex`, `coding`, or `modifier`. To find a specific phenotype, we suggest starting with the [phenotype manifest](). Search for your phenotype(s) of interest and use the paths indicated to download the summary statistics. More information about the phenotype manifest file can be found [here](#Phenotype-manifest-file).
 
-The [per-phenotype files](#Per-phenotype-files) are summary statistics files containing meta-analyzed and single-ancestry GWAS results. We especially draw users towards the `low_confidence` field, which includes some (non-exhaustive) basic quality control filters.
+The [per-phenotype files](#Per-phenotype-files) are summary statistics files containing meta-analyzed and single-ancestry GWAS results. We especially draw your attention towards the `low_confidence` fields, which includes some (non-exhaustive) basic quality control filters (see below). These files each have 28,987,534 variants, but note that not all populations will have data for each variant.
 
-Finally, the [variant manifest file](#Variant-manifest-file) includes .
+Finally, the [variant manifest file](#Variant-manifest-file) includes information on each variant in the dataset and has the same number of rows as each per-phenotype file. We highlight the `high_quality` column which represents variants that are PASS variants in gnomAD and have consistent frequencies with each population in gnomAD (AFR, AMR, EAS, and EUR frequencies are within 2-fold or chi-squared p-value of the difference > 1e-6).
 
 # Phenotype manifest file
 
@@ -87,7 +87,7 @@ The per-phenotype files are `tsv.bgz` files are (b)gzipped: they can either be u
 
 `pval_heterogeneity`: p-value from heterogeneity test of meta-analysis.
 
-### Population-specific fields  { #low-confidence }
+### Population-specific fields
 > Note: The variable `pop` used in this section is a placeholder for a 3-letter ancestry code. For example, `af_AFR` is the alternate allele frequency for AFR samples included in the GWAS of this phenotype. 
 
 > Note: An ancestry-specific column is only included in the file if a GWAS was run for that ancestry. For example, a trait that was only GWASed in AMR and CSA samples will only have the fields `af_AMR`, `af_CSA`, `beta_AMR`, `beta_CSA`, etc.
@@ -118,3 +118,32 @@ As in [per-phenotype files](#Per-phenotype-files).
 `ref`: Reference allele on the forward strand.
 
 `alt`: Alternate allele (not necessarily minor allele). Used as effect allele for GWAS.
+
+`rsid`: The RSID for the variant (from the BGEN file from UK Biobank).
+
+`varid`: The variant ID for the variant (from the BGEN file from UK Biobank).
+
+`pass_gnomad_genomes`: A boolean corresponding to the PASS status in gnomAD (`NA` if variant is not in gnomAD).
+
+`n_passing_populations`:
+
+`high_quality`: 
+
+`nearest_genes`: 
+
+`info`: The Info score for this variant (from the `ukb_mfi_chrN_v2.txt` files).
+
+### Population-specific fields
+> Note: The variable `pop` used in this section is a placeholder for a 3-letter ancestry code. For example, `af_AFR` is the alternate allele frequency for AFR individuals in the whole dataset.
+
+`ac_{pop}`: The alternate allele count for this variant.
+
+`af_{pop}`: The alternate allele frequency for this variant.
+
+`an_{pop}`: The alternate allele number for this variant. This is twice the number of individuals with a defined genotype at this site.
+
+`gnomad_genomes_ac_{pop}`: The alternate allele count for this variant in the nearest gnomAD population: AFR, EAS, and AMR are matched as-is, while EUR is matched to the "North-West European" subset of gnomAD (not available for CSA or MID, as these populations are not in gnomAD v2 genomes).
+
+`gnomad_genomes_af_{pop}`: The alternate allele frequency for this variant in the nearest gnomAD population.
+
+`gnomad_genomes_an_{pop}`: The alternate allele number for this variant in the nearest gnomAD population. This is twice the number of individuals with a defined genotype at this site.
