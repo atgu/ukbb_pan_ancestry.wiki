@@ -2,9 +2,9 @@
 
 The data are released in 7,256 flat files, one for each phenotype, and a corresponding tabix index file for each. These files are available on Dropbox (for large-scale analysis, we recommend using the [Hail format](Hail-format) files on Google Cloud).
 
-The files are named with respect to their `trait_type`, `phenocode`, and a combination of `pheno_sex`, `coding`, or `modifier`. To find a specific phenotype, we suggest starting with the [phenotype manifest](). Search for your phenotype(s) of interest and use the paths indicated to download the summary statistics. More information about the phenotype manifest file can be found [here](#Phenotype-manifest-file).
+The files are named with respect to their `trait_type`, `phenocode`, and a combination of `pheno_sex`, `coding`, or `modifier`. To find a specific phenotype, we suggest looking in the [phenotype manifest](). Search for your phenotype(s) of interest and use the paths indicated to download the summary statistics. Detailed information about the columns in the phenotype manifest file can be found [here](#Phenotype-manifest-file).
 
-The [per-phenotype files](#Per-phenotype-files) are summary statistics files containing meta-analyzed and single-ancestry GWAS results. We especially draw your attention towards the `low_confidence` fields, which includes some (non-exhaustive) basic quality control filters (see below). These files each have 28,987,534 variants, but note that not all populations will have data for each variant.
+The [per-phenotype files](#Per-phenotype-files) are summary statistics files containing meta-analyzed and single-ancestry GWAS results. We especially highlight the `low_confidence` fields, which includes some (non-exhaustive) basic quality control filters (see below). These files each have 28,987,534 variants, but note that not all populations will have data for each variant.
 
 Finally, the [variant manifest file](#Variant-manifest-file) includes information on each variant in the dataset and has the same number of rows as each per-phenotype file. We highlight the `high_quality` column which represents variants that are PASS variants in gnomAD and have consistent frequencies with each population in gnomAD (AFR, AMR, EAS, and EUR frequencies are within 2-fold or chi-squared p-value of the difference > 1e-6).
 
