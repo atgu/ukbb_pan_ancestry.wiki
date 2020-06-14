@@ -1,8 +1,10 @@
 # Overview
 
-[Per-phenotype files](#Per-phenotype-file-fields) are summary statistics files containing meta-analyzed and single-ancestry GWAS results. The files are in: `gs://ukb-diverse-pops/sumstats_flat_files/`
+The data are released in 7,256 flat files, one for each phenotype, and a corresponding tabix index file. These `txt.bgz` files are (b)gzipped: they can either be unzipped (`zcat file.txt.bgz > file.txt`), or read natively in R (`read_delim(gzfile('file.txt.bgz'), delim='\t')`) and Python (`gzip.open('file.txt.bgz')`).
 
-Phenotype information can be found in the phenotype manifest: `gs://ukb-diverse-pops/combined_results/phenotype_manifest.tsv.bgz`
+The files are named with respect to their `trait_type`, `phenocode`, and a combination of `pheno_sex`, `coding`, or `modifier`. To find a specific phenotype, we suggest starting with the [phenotype manifest]() (or on [Google Cloud](`gs://ukb-diverse-pops/combined_results/phenotype_manifest.tsv.bgz`)). Search for your phenotype(s) of interest and use the paths indicated to download the summary statistics. More information about the phenotype manifest file can be found [here]().
+
+[Per-phenotype files](#Per-phenotype-file-fields) are summary statistics files containing meta-analyzed and single-ancestry GWAS results. The files are in: `gs://ukb-diverse-pops/sumstats_flat_files/`
 
 # Phenotype manifest fields
 
