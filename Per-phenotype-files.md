@@ -125,11 +125,11 @@ As in [per-phenotype files](#Per-phenotype-files).
 
 `pass_gnomad_genomes`: A boolean corresponding to the PASS status in gnomAD (`NA` if variant is not in gnomAD).
 
-`n_passing_populations`:
+`n_passing_populations`: The number of populations (max 4: AFR, AMR, EAS, EUR) where the frequency in UKB is less than twice the frequency in gnomAD for the corresponding population (see below), and the p-value of a chi-squared test assessing the difference is > 1e-6.
 
-`high_quality`: 
+`high_quality`: A boolean corresponding to a high-quality variant based on these filters (`pass_gnomad_genomes & n_passing_populations == 4`).
 
-`nearest_genes`: 
+`nearest_genes`: The nearest genes for this variant based on Gencode v19.
 
 `info`: The Info score for this variant (from the `ukb_mfi_chrN_v2.txt` files).
 
