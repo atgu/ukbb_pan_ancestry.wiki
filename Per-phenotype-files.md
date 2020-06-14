@@ -100,7 +100,7 @@ The per-phenotype files are `tsv.bgz` files are (b)gzipped: they can either be u
 
 `pval_{pop}`: p-value of `beta_{pop}` significance test.
 
-`low_confidence_{pop}`: Boolean flag indicating low confidence for `pop` based on the following heuristics:
+`low_confidence_{pop}`: Boolean flag indicating low confidence for `pop` based on the following heuristics: {: #low-confidence }
 - Alternate allele count in cases <= 3
 - Alternate allele count in controls <= 3
 - Minor allele count (cases and controls combined) <= 20
