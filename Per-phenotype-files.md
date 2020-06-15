@@ -2,7 +2,7 @@
 
 The data are released in 7,256 flat files, one for each phenotype, and a corresponding tabix index file for each. These files are available on Dropbox (for large-scale analysis, we recommend using the [Hail format](Hail-format) files on Google Cloud).
 
-The files are named with respect to their `trait_type`, `phenocode`, and a combination of `pheno_sex`, `coding`, or `modifier`. To find a specific phenotype, we suggest looking in the [phenotype manifest](). Search for your phenotype(s) of interest and use the paths indicated to download the summary statistics. Detailed information about the columns in the phenotype manifest file can be found [here](#Phenotype-manifest-file).
+The files are named with respect to their `trait_type`, `phenocode`, and a combination of `pheno_sex`, `coding`, or `modifier`. To find a specific phenotype, we suggest looking in the [phenotype manifest](#phenotype-manifest-file). Search for your phenotype(s) of interest and use the paths indicated to download the summary statistics. 
 
 The [per-phenotype files](#Per-phenotype-files) are summary statistics files containing meta-analyzed and single-ancestry GWAS results. We especially highlight the `low_confidence` fields, which includes some (non-exhaustive) basic quality control filters (see below). These files each have 28,987,534 variants, but note that not all populations will have data for each variant.
 
@@ -57,9 +57,18 @@ The first 5 fields are guaranteed to be unique.
 
 `lambda_gc_{pop}`: The genomic control (lambda GC) calculated from the summary statistics for `pop` with low-confidence statistics removed and only considering high-quality variants.
 
-### File location
+### File information
+> Note: For each field in this section there exists a field with the suffix `_tabix`, which contains the equivalent information for the tabix file. For instance, `filename_tabix` contains the name of the tabix file.
 
-`filename`: Name of summary statistics file. All files are tab delimited and block compressed.
+`filename`: Name of summary statistics file.
+
+`dropbox_link`: Dropbox link to download summary statistics file.
+
+`wget`: wget command to download summary statistics file.
+
+`size_in_bytes`: Size of summary statistics file in bytes.
+
+`md5_hex`: MD5 hexadecimal hash.
 
 # Per-phenotype files
 
