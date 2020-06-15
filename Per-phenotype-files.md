@@ -33,8 +33,9 @@ The first 5 fields are guaranteed to be unique.
 `category`: A categorization of the phenotype. For continuous, biomarkers, and categorical traits, this corresponds to the Category at the top of the [showcase page](http://biobank.ctsu.ox.ac.uk/showcase/field.cgi?id=30600). For ICD codes, this corresponds to the Chapter of the ICD code; for phecodes, this is the "group" column in the [phecodes definition file](https://github.com/atgu/ukbb_pan_ancestry/blob/master/data/PHECODE_v1.2b1_INFO_20200109.txt); for prescriptions, this corresponds to a semi-manual categorization of prescription drugs.
 
 ### Case and ancestry fields
+> Note: If a trait is quantitative (`trait_type` is "continuous" or "biomarkers"), all samples are considered to be "cases". Thus, the number of cases is equivalent to the number of samples. 
 
-`n_cases_full_cohort_both_sexes`: Number of cases across all ancestry groups, females and males combined.
+`n_cases_full_cohort_both_sexes`: Number of cases across all ancestry groups, females and males combined. 
 
 `n_cases_full_cohort_females`: Number of female cases across all ancestry groups.
 
@@ -46,6 +47,7 @@ The first 5 fields are guaranteed to be unique.
 
 ### Population-specific fields
 > Note: The variable `pop` is a placeholder for a 3-letter ancestry code. For example, `n_cases_AFR` is the number of cases with AFR ancestry. 
+> Note: If a trait is quantitative (`trait_type` is "continuous" or "biomarkers"), all samples are considered to be "cases". Thus, the number of cases is equivalent to the number of samples.
 
 `n_cases_{pop}`: Number of cases with `pop` ancestry.
 
@@ -63,6 +65,8 @@ The first 5 fields are guaranteed to be unique.
 
 The per-phenotype files are `tsv.bgz` files are (b)gzipped: they can either be unzipped (`zcat file.tsv.bgz > file.txt`), or read natively in R (`read_delim(gzfile('file.tsv.bgz'), delim='\t')`) and Python (`gzip.open('file.tsv.bgz')`).
 
+Depending on whether a phenotype is quantitative (`trait_type` is "continuous" or "biomarkers") or binary (`trait_type` is "prescriptions", "icd10", "phecode" or "categorical"), the number of columns will change due to  case/control-stratified statistics for binary phenotypes.
+
 ### Variant fields
 
 `chr`: Chromosome of the variant.
@@ -75,7 +79,11 @@ The per-phenotype files are `tsv.bgz` files are (b)gzipped: they can either be u
 
 ### Meta-analysis fields
 
-`af_meta`: Alternate allele frequency from meta-analysis across populations for which this phenotype was GWASed.
+`af_meta`: Alternate allele frequency from meta-analysis across populations for which this phenotype was GWASed. **NOTE: This field only appears in files for quantitative phenotypes.**
+
+`af_cases_meta`: Alternate allele frequency in cases from meta-analysis across populations for which this phenotype was GWASed. **NOTE: This field only appears in files for binary phenotypes.**
+
+`af_controls_meta`: Alternate allele frequency in controls from meta-analysis across populations for which this phenotype was GWASed. **NOTE: This field only appears in files for binary phenotypes.**
 
 `beta_meta`: Estimated effect size of alternate allele from meta-analysis across populations for which this phenotype was GWASed.
 
@@ -90,7 +98,12 @@ The per-phenotype files are `tsv.bgz` files are (b)gzipped: they can either be u
 
 > Note: An ancestry-specific column is only included in the file if a GWAS was run for that ancestry. For example, a trait that was only GWASed in AMR and CSA samples will only have the fields `af_AMR`, `af_CSA`, `beta_AMR`, `beta_CSA`, etc.
 
-`af_{pop}`: Alternate allele frequency for `pop` samples included in the GWAS of this phenotype.
+`af_{pop}`: Alternate allele frequency for `pop` samples included in the GWAS of this phenotype. **NOTE: This field only appears in files for quantitative phenotypes.**
+
+`af_cases_{pop}`: Alternate allele frequency for `pop` cases included in the GWAS of this phenotype. **NOTE: This field only appears in files for binary phenotypes.**
+
+`af_controls_{pop}`: Alternate allele frequency for `pop` controls included in the GWAS of this phenotype. **NOTE: This field only appears in files for binary phenotypes.**
+
 
 `beta_{pop}`: Estimated effect size of alternate allele from GWAS of `pop` samples.
 
