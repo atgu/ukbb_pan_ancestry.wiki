@@ -1,4 +1,4 @@
-The results of this analysis are released in two main files:
+The results of this analysis are released in two main files on Google Cloud Storage:
 
 - Summary statistics MatrixTable: `gs://ukb-diverse-pops-public/sumstats_release/results_full.mt` (12.75 T)
 - Meta-analysis MatrixTable: `gs://ukb-diverse-pops-public/combined_results/meta_analysis.mt` (12.52 T)
@@ -6,6 +6,12 @@ The results of this analysis are released in two main files:
 We also provide the following derived datasets for convenience:
 
 - Lambda GC per phenotype Table: `gs://ukb-diverse-pops-public/sumstats_qc_analysis/lambda/lambdas_full.ht` (880 K)
+
+Note that the files in this bucket are "requester pays." In order to compute over these files or download them, you will need to specify a project which may be billed for access and download costs. The data are stored in a US multi-region bucket: thus, access to the dataset is free for use for Compute Engine instances started within US regions, as well as for full downloads within the US and Canada. When performing large analyses on the dataset, we suggest "bringing the compute to the data" and starting a VM or Dataproc cluster in a US region. You can browse the directory structure in a requester pays bucket with the `-u` flag:
+
+```
+gsutil -u your_project_id gs://ukb-diverse-pops-public/sumstats_release
+```
 
 These files can be accessed by cloning this and the https://github.com/Nealelab/ukb_common repo and accessing them programmatically:
 
