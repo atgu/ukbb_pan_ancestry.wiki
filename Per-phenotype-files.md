@@ -58,7 +58,7 @@ The first 5 fields are guaranteed to be unique.
 `lambda_gc_{pop}`: The genomic control (lambda GC) calculated from the summary statistics for `pop` with low-confidence statistics removed and only considering high-quality variants.
 
 ### File information
-> Note: For each field in this section there exists a field with the suffix `_tabix`, which contains the equivalent information for the tabix file. For instance, `filename_tabix` contains the name of the tabix file.
+> Note: For each field in this section there also exists a field with the suffix `_tabix`, which contains the equivalent information for the tabix file. For instance, `filename_tabix` contains the name of the tabix file.
 
 `filename`: Name of summary statistics file.
 
