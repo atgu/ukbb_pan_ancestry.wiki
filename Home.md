@@ -38,11 +38,11 @@ The sample size for each population and the number of phenotypes run is as follo
 
 | Population | Num. Individuals | Num. Phenotypes |
 |-----|-----------|----------|
-| AFR |      6636 |     2484 |
+| AFR |      6636 |     2493 |
 | AMR |       980 |     1105 |
-| CSA |      8876 |     2765 |
+| CSA |      8876 |     2771 |
 | EAS |      2709 |     1612 |
-| EUR |    420531 |     7185 |
+| EUR |    420531 |     7200 |
 | MID |      1599 |     1372 |
 
 Each phenotype may have fewer samples run, depending on data missingness, which can be found in the [phenotype manifest](https://docs.google.com/spreadsheets/d/1AeeADtT0U1AukliiNyiVzVRdLYPkTbruQSk38DeutU8), or `n_cases` and `n_controls` in the Hail MatrixTable.
