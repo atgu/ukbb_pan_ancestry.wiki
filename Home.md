@@ -21,7 +21,7 @@ These codes refer only to ancestry groupings used in GWAS, not necessarily other
 
 ### Release data
 
-We are planning to release the summary statistics in two formats:
+We release the summary statistics in two formats:
 
 - For one or a few phenotypes, we recommend using the phenotype-specific flat files: see further description [here](https://github.com/atgu/ukbb_pan_ancestry/wiki/Per-phenotype-files).
 
@@ -45,4 +45,4 @@ The sample size for each population and the number of phenotypes run is as follo
 | EUR |    420531 |     7185 |
 | MID |      1599 |     1372 |
 
-Each phenotype may have fewer samples run, depending on data missingness, which can be found in the [phenotype manifest](), or `n_cases` and `n_controls` in the Hail MatrixTable.
+Each phenotype may have fewer samples run, depending on data missingness, which can be found in the [phenotype manifest](https://docs.google.com/spreadsheets/d/1AeeADtT0U1AukliiNyiVzVRdLYPkTbruQSk38DeutU8), or `n_cases` and `n_controls` in the Hail MatrixTable.
