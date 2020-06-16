@@ -4,7 +4,7 @@ The UK Biobank is a collection of a half million individuals with paired genetic
 
 Here, we present a multi-ancestry analysis of 7,221 phenotypes using a generalized mixed model association testing framework, spanning 16,119 genome-wide association studies. We provide standard meta-analysis across all populations and with a leave-one-population-out approach for each trait. We develop a stringent quality control pipeline, identifying variants that are discrepant with gnomAD frequencies, and make recommendations for filtering these and other GWAS results. Here, we release these summary statistics freely to the community ahead of publication.
 
-With knowledge that these analyses include some culturally sensitive phenotypes, we developed [FAQs]() as a resource to understand our study, its risks versus benefits, and limitations for interpreting results in collaboration with local affinity groups and a bioethics expert. We intend for this resource to promote more inclusive research practices among researchers, to accelerate novel scientific discoveries that are more generalizable, and improve the health of all people equitably.
+With knowledge that these analyses include some culturally sensitive phenotypes, we developed [FAQs](https://pan.ukbb.broadinstitute.org/docs/summary) as a resource to understand our study, its risks versus benefits, and limitations for interpreting results in collaboration with local affinity groups and a bioethics expert. We intend for this resource to promote more inclusive research practices among researchers, to accelerate novel scientific discoveries that are more generalizable, and improve the health of all people equitably.
 
 ### Multi-ancestry analysis
 
