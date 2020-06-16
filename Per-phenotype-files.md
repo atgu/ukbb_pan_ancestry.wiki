@@ -6,7 +6,7 @@ The files are named with respect to their `trait_type`, `phenocode`, and a combi
 
 The [per-phenotype files](#Per-phenotype-files) are summary statistics files containing meta-analyzed and single-ancestry GWAS results. We especially highlight the `low_confidence` fields, which includes some (non-exhaustive) basic quality control filters (see below). These files each have 28,987,534 variants, but note that not all populations will have data for each variant.
 
-Finally, the [variant manifest file](#Variant-manifest-file) includes information on each variant in the dataset and has the same number of rows as each per-phenotype file. We highlight the `high_quality` column which represents variants that are PASS variants in gnomAD and have consistent frequencies with each population in gnomAD (AFR, AMR, EAS, and EUR frequencies are within 2-fold or chi-squared p-value of the difference > 1e-6).
+Finally, the [variant manifest file](#Variant-manifest-file) (available for download [here](https://www.dropbox.com/s/vtt1h1qvuxltqb6/full_variant_qc_metrics.txt.bgz?dl=0)) includes information on each variant in the dataset and has the same number of rows as each per-phenotype file. We highlight the `high_quality` column which represents variants that are PASS variants in gnomAD and have consistent frequencies with each population in gnomAD (AFR, AMR, EAS, and EUR frequencies are within 2-fold or chi-squared p-value of the difference > 1e-6).
 
 # Phenotype manifest file
 
