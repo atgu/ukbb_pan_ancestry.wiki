@@ -49,6 +49,7 @@ The first 5 fields are guaranteed to be unique.
 
 ### Population-specific fields
 > Note: The variable `pop` is a placeholder for a 3-letter ancestry code. For example, `n_cases_AFR` is the number of cases with AFR ancestry. 
+
 > Note: If a trait is quantitative (`trait_type` is "continuous" or "biomarkers"), all samples are considered to be "cases". Thus, the number of cases is equivalent to the number of samples.
 
 `n_cases_{pop}`: Number of cases with `pop` ancestry.
