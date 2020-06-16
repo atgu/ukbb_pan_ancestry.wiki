@@ -1,5 +1,5 @@
 ### [Home](https://github.com/atgu/ukbb_pan_ancestry/wiki)
-- [Project FAQ]()
+- [Project FAQ](https://pan.ukbb.broadinstitute.org/docs/summary)
 - Data release
   - [Per-phenotype files](https://github.com/atgu/ukbb_pan_ancestry/wiki/Per-phenotype-files)
   - [Hail format](https://github.com/atgu/ukbb_pan_ancestry/wiki/Hail-format)
