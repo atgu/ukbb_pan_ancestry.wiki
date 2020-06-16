@@ -129,7 +129,7 @@ Depending on whether a phenotype is quantitative (`trait_type` is "continuous" o
 
 # Variant manifest file
 
-Variant manifest (download on [Dropbox](https://www.dropbox.com/s/vtt1h1qvuxltqb6/full_variant_qc_metrics.txt.bgz?dl=0), [tabix file](https://www.dropbox.com/s/1823j5rn1ohic2p/full_variant_qc_metrics.txt.bgz.tbi?dl=0))
+Variant manifest (download on [Dropbox](https://www.dropbox.com/s/vtt1h1qvuxltqb6/full_variant_qc_metrics.txt.bgz?dl=0), [tabix index file](https://www.dropbox.com/s/1823j5rn1ohic2p/full_variant_qc_metrics.txt.bgz.tbi?dl=0))
 
 ### Variant fields
 
