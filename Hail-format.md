@@ -13,7 +13,7 @@ Note that the files in this bucket are "requester pays." In order to compute ove
 gsutil -u your_project_id gs://ukb-diverse-pops-public/sumstats_release
 ```
 
-These files can be accessed by cloning this and the https://github.com/Nealelab/ukb_common repo and accessing them programmatically:
+These files can be accessed by cloning this and the https://github.com/Nealelab/ukb_common repo and accessing them programmatically. We recommend using these functions, as they apply our QC metrics (e.g. the raw file contains 7,271 phenotypes, but use of this function will return 7,221 phenotypes after removing low-quality ones).
 
 ```
 %%bash
