@@ -26,7 +26,7 @@ git clone https://github.com/Nealelab/ukb_common
 from ukbb_pan_ancestry import *
 
 hl.init(spark_conf={'spark.hadoop.fs.gs.requester.pays.mode': 'AUTO',
-        'spark.hadoop.fs.gs.requester.pays.project.id': 'your_project_id'})
+                    'spark.hadoop.fs.gs.requester.pays.project.id': 'your_project_id'})
 
 mt = load_final_sumstats_mt()
 
