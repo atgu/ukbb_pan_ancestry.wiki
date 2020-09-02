@@ -10,7 +10,7 @@ Finally, the [variant manifest file](#Variant-manifest-file) (download via [Amaz
 
 # Phenotype manifest file
 
-[Pan-UK Biobank phenotype manifest (Google Sheets)](https://docs.google.com/spreadsheets/d/1AeeADtT0U1AukliiNyiVzVRdLYPkTbruQSk38DeutU8/edit?usp=sharing) (download on [Dropbox](https://www.dropbox.com/s/18p4lj3finj11oh/phenotype_manifest.tsv.bgz?dl=0))
+[Pan-UK Biobank phenotype manifest (Google Sheets)](https://docs.google.com/spreadsheets/d/1AeeADtT0U1AukliiNyiVzVRdLYPkTbruQSk38DeutU8/edit?usp=sharing) (download via [Amazon bucket](https://pan-ukb-us-east-1.s3.amazonaws.com/sumstats_release/phenotype_manifest.tsv.bgz))
 
 ### Phenotype ID fields
 
@@ -130,7 +130,7 @@ Depending on whether a phenotype is quantitative (`trait_type` is "continuous" o
 
 # Variant manifest file
 
-Variant manifest (download on [Dropbox](https://www.dropbox.com/s/vtt1h1qvuxltqb6/full_variant_qc_metrics.txt.bgz?dl=0), [tabix index file](https://www.dropbox.com/s/1823j5rn1ohic2p/full_variant_qc_metrics.txt.bgz.tbi?dl=0))
+Variant manifest (download via [Amazon bucket](https://pan-ukb-us-east-1.s3.amazonaws.com/sumstats_release/full_variant_qc_metrics.txt.bgz), [tabix index file](https://pan-ukb-us-east-1.s3.amazonaws.com/sumstats_release/full_variant_qc_metrics.txt.bgz.tbi))
 
 ### Variant fields
 
