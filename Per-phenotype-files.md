@@ -65,7 +65,7 @@ The first 5 fields are guaranteed to be unique.
 
 `filename`: Name of summary statistics file.
 
-`dropbox_link`: Dropbox link to download summary statistics file.
+`aws_link`: Link to download summary statistics file from Amazon S3 bucket.
 
 `wget`: wget command to download summary statistics file.
 
